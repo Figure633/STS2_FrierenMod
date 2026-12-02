@@ -6078,11 +6078,10 @@
   },
   {
     "file": "FrierenMod/images/enchantments/OneMore.png",
-    "source": "FrierenMod/images/events/Previewp5r.png",
+    "source": "../开发资料/assets/author_adjusted/20261202/events/Persona5_OneMore_source.png",
     "source_kind": "author_provided",
     "modified": true,
-    "processing": "从作者提供的 Persona5 联动插画裁取面具局部，用于附魔和额外回合状态，保留圆形透明边缘。",
-    "sha256": "20b01c52516d69c640da33e7accf8fa7601fb6d432cf013b9207749ca2c5bb5e",
-    "credit_record": "FrierenMod/data/event_art.json#p5r"
+    "processing": "从作者提供的红黑标志裁取中心图案，保留面具与 TAKE YOUR HEART 字样，缩放至96×96并保留圆形透明边缘。",
+    "sha256": "43c80e6e6b0454342365872c4d9fddfce35e03e70ca9eea9a52cffe3c7810b10"
   }
 ]
