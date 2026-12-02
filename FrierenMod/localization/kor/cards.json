@@ -361,5 +361,7 @@
   "FRIERENMOD-DRAGON_BALL6.description": "첨탑에서 나머지 [gold]드래곤볼[/gold] {Remaining}개를 찾으세요. 7개를 모으면 휴식 장소에서 [gold]신룡을 소환[/gold]합니다!",
   "FRIERENMOD-DRAGON_BALL7.title": "드래곤볼 (7성구)",
   "FRIERENMOD-DRAGON_BALL7.description": "첨탑에서 나머지 [gold]드래곤볼[/gold] {Remaining}개를 찾으세요. 7개를 모으면 휴식 장소에서 [gold]신룡을 소환[/gold]합니다!",
-  "FRIERENMOD-RUST_CLEAN_MAGIC.selectionScreenPrompt": "[gold]마나 원천[/gold]이 부여된 마나로 바꿀 카드를 선택하세요."
+  "FRIERENMOD-RUST_CLEAN_MAGIC.selectionScreenPrompt": "[gold]마나 원천[/gold]이 부여된 마나로 바꿀 카드를 선택하세요.",
+  "FRIERENMOD-COMET_AZUR.title": "혜성 아줄",
+  "FRIERENMOD-COMET_AZUR.description": "[gold]전설 마법[/gold].\n피해를 {Damage:diff()} 줍니다.\n턴 종료 시 이 카드가 [gold]버린 카드 더미[/gold]에 있으면 [gold]마력[/gold] {Mana:diff()}장을 소멸시키고 이 카드를 사용합니다."
 }

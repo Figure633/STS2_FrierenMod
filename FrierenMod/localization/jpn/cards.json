@@ -361,5 +361,7 @@
   "FRIERENMOD-DRAGON_BALL6.description": "塔の中で残り{Remaining}個の[gold]ドラゴンボール[/gold]を探す。7つ集めたら休憩所で[gold]神龍を呼び出す[/gold]！",
   "FRIERENMOD-DRAGON_BALL7.title": "ドラゴンボール（七星球）",
   "FRIERENMOD-DRAGON_BALL7.description": "塔の中で残り{Remaining}個の[gold]ドラゴンボール[/gold]を探す。7つ集めたら休憩所で[gold]神龍を呼び出す[/gold]！",
-  "FRIERENMOD-RUST_CLEAN_MAGIC.selectionScreenPrompt": "魔力源が付与された魔力に変化させるカードを1枚選ぶ。"
+  "FRIERENMOD-RUST_CLEAN_MAGIC.selectionScreenPrompt": "魔力源が付与された魔力に変化させるカードを1枚選ぶ。",
+  "FRIERENMOD-COMET_AZUR.title": "彗星アズール",
+  "FRIERENMOD-COMET_AZUR.description": "[gold]伝説魔法[/gold]。\n{Damage:diff()}ダメージを与える。\nターン終了時、このカードが[gold]捨て札[/gold]にあるなら、[gold]魔力[/gold]{Mana:diff()}枚を廃棄してこのカードをプレイする。"
 }

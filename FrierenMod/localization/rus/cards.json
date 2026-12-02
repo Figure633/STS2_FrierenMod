@@ -361,5 +361,7 @@
   "FRIERENMOD-DRAGON_BALL6.description": "Найдите в Шпиле ещё {Remaining} [gold]{Remaining:plural(ru):драконью жемчужину|драконьи жемчужины|драконьих жемчужин}[/gold]. Собрав семь, [gold]призовите Шенрона[/gold] у костра!",
   "FRIERENMOD-DRAGON_BALL7.title": "Драконья жемчужина 7",
   "FRIERENMOD-DRAGON_BALL7.description": "Найдите в Шпиле ещё {Remaining} [gold]{Remaining:plural(ru):драконью жемчужину|драконьи жемчужины|драконьих жемчужин}[/gold]. Собрав семь, [gold]призовите Шенрона[/gold] у костра!",
-  "FRIERENMOD-RUST_CLEAN_MAGIC.selectionScreenPrompt": "Выберите карту, чтобы превратить её в ману с чарами «Источник маны»."
+  "FRIERENMOD-RUST_CLEAN_MAGIC.selectionScreenPrompt": "Выберите карту, чтобы превратить её в ману с чарами «Источник маны».",
+  "FRIERENMOD-COMET_AZUR.title": "Комета Азура",
+  "FRIERENMOD-COMET_AZUR.description": "[gold]Легендарное заклинание[/gold].\nНанесите {Damage:diff()} ед. урона.\nВ конце хода, если эта карта находится в [gold]сбросе[/gold], сожгите {Mana:diff()} карт [gold]Маны[/gold] и разыграйте эту карту."
 }

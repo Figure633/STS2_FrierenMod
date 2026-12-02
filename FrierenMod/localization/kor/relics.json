@@ -91,5 +91,8 @@
   "FRIERENMOD-WEATHERED_HELMET.flavor": "[blue]용사 힘멜 일행[/blue]의 전사 [gold]아이젠[/gold]의 투구. 뛰어난 전위였던 아이젠은 은퇴 후, 마족에게 마을을 잃은 [gold]슈타르크[/gold]를 제자로 받아들였습니다.",
   "FRIERENMOD-ROTTING_SAGE_SKULL.title": "부패의 현로의 두개골",
   "FRIERENMOD-ROTTING_SAGE_SKULL.description": "획득 시 [gold]덱[/gold]의 카드 3장을 골라 [gold]마나 원천 3[/gold]을 부여합니다.",
-  "FRIERENMOD-ROTTING_SAGE_SKULL.flavor": "[red]부패의 현로[/red]라 불린 대마족 [gold]크발[/gold]은 [gold]사람을 죽이는 마법(졸트라크)[/gold]을 만들었습니다. [gold]프리렌[/gold]은 용사 일행 시절 그를 봉인했고, 80년 뒤 [purple]페른[/purple]과 함께 [gold]크발[/gold]을 쓰러뜨렸습니다."
+  "FRIERENMOD-ROTTING_SAGE_SKULL.flavor": "[red]부패의 현로[/red]라 불린 대마족 [gold]크발[/gold]은 [gold]사람을 죽이는 마법(졸트라크)[/gold]을 만들었습니다. [gold]프리렌[/gold]은 용사 일행 시절 그를 봉인했고, 80년 뒤 [purple]페른[/purple]과 함께 [gold]크발[/gold]을 쓰러뜨렸습니다.",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.title": "자물쇠를 여는 마법서",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.description": "충전 1로 시작합니다. 충전 1을 소모해 다음 층의 원하는 장소로 이동할 수 있습니다. 엘리트 전투에서 이길 때마다 충전 1을 얻습니다.",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.flavor": ""
 }

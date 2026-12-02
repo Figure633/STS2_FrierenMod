@@ -437,6 +437,10 @@ public partial class Runner : Node
                 GD.Print("SPIEGEL_BOSS_OK: " + await SpiegelBossTests.Run(this));
                 await Finish(); return;
             }
+            if (OS.GetCmdlineUserArgs().Contains("--elden-ring-event-only")) {
+                GD.Print("ELDEN_RING_EVENT_OK: " + await EldenRingEventTests.Run(this));
+                await Finish(); return;
+            }
             if (OS.GetCmdlineUserArgs().Contains("--story-events-only")) {
                 GD.Print("STORY_EVENTS_OK: " + await StoryEventTests.Run(this));
                 await Finish(); return;

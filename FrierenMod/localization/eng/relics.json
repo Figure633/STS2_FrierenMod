@@ -91,5 +91,8 @@
   "FRIERENMOD-WEATHERED_HELMET.flavor": "The helmet of [gold]Eisen[/gold], the warrior of [blue]Himmel’s hero party[/blue]. An exceptional vanguard, Eisen took [gold]Stark[/gold] as his apprentice after demons destroyed the boy’s village.",
   "FRIERENMOD-ROTTING_SAGE_SKULL.title": "Skull of the Rotting Sage",
   "FRIERENMOD-ROTTING_SAGE_SKULL.description": "Upon pickup, choose 3 cards in your [gold]Deck[/gold] to enchant with [gold]Mana Source 3[/gold].",
-  "FRIERENMOD-ROTTING_SAGE_SKULL.flavor": "The great demon [gold]Qual[/gold], known as the [red]Sage of Corruption[/red], created [gold]“Killing Magic” (Zoltraak)[/gold]. [gold]Frieren[/gold] sealed him away during her journey with the hero party, then defeated [gold]Qual[/gold] with [purple]Fern[/purple] 80 years later."
+  "FRIERENMOD-ROTTING_SAGE_SKULL.flavor": "The great demon [gold]Qual[/gold], known as the [red]Sage of Corruption[/red], created [gold]“Killing Magic” (Zoltraak)[/gold]. [gold]Frieren[/gold] sealed him away during her journey with the hero party, then defeated [gold]Qual[/gold] with [purple]Fern[/purple] 80 years later.",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.title": "Unlocking Grimoire",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.description": "Starts with 1 charge. Spend 1 charge to travel to any location on the next floor. Gain 1 charge when you win an Elite combat.",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.flavor": ""
 }

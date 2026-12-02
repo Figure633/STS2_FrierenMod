@@ -361,5 +361,7 @@
   "FRIERENMOD-DRAGON_BALL6.description": "在尖塔中寻找其余{Remaining}颗[gold]龙珠[/gold]，集齐七颗后在休息处[gold]召唤神龙[/gold]！",
   "FRIERENMOD-DRAGON_BALL7.title": "龙珠其七",
   "FRIERENMOD-DRAGON_BALL7.description": "在尖塔中寻找其余{Remaining}颗[gold]龙珠[/gold]，集齐七颗后在休息处[gold]召唤神龙[/gold]！",
-  "FRIERENMOD-RUST_CLEAN_MAGIC.selectionScreenPrompt": "选择一张牌，变化为附有魔力源的魔力。"
+  "FRIERENMOD-RUST_CLEAN_MAGIC.selectionScreenPrompt": "选择一张牌，变化为附有魔力源的魔力。",
+  "FRIERENMOD-COMET_AZUR.title": "彗星亚兹勒",
+  "FRIERENMOD-COMET_AZUR.description": "[gold]传说魔法[/gold]。\n造成{Damage:diff()}点伤害。\n回合结束时，若这张牌在[gold]弃牌堆[/gold]，消耗{Mana:diff()}张[gold]魔力[/gold]并自动打出此牌。"
 }

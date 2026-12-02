@@ -183,5 +183,16 @@
   "FRIERENMOD-LOOK_UP.pages.INITIAL.options.DOWN.title": "Посмотреть под ноги",
   "FRIERENMOD-LOOK_UP.pages.INITIAL.options.DOWN.description": "Получите [gold]75–100 золота[/gold].",
   "FRIERENMOD-LOOK_UP.pages.UP.description": "Ты резко вскидываешь голову. Хрусть! Шея издаёт [red]жуткий звук[/red]. Следующие несколько часов ты смотришь в небо, а прохожие говорят, что на тебя снизошло [yellow][sine]просветление[/sine][/yellow].",
-  "FRIERENMOD-LOOK_UP.pages.DOWN.description": "Вот удача! На земле рассыпаны монеты. Такая [gold][sine]радость[/sine][/gold], что [jitter][red]порыв[/red][/jitter] поднять голову мигом проходит. Ты в безопасности."
+  "FRIERENMOD-LOOK_UP.pages.DOWN.description": "Вот удача! На земле рассыпаны монеты. Такая [gold][sine]радость[/sine][/gold], что [jitter][red]порыв[/red][/jitter] поднять голову мигом проходит. Ты в безопасности.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.title": "Приключение: Elden Ring",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.description": "Вы проходите сквозь [jitter][gold]пространственно-временной разлом[/gold][/jitter] в Шпиле. На этот раз вы попадаете в [gold]Междуземье[/gold]. Вдали [wave]сияет[/wave] [gold]Древо Эрд[/gold]. На земле кто-то оставил послание: [sine]Даже если благодать разбита, станьте повелителем Элдена…[/sine] Трон вас не интересует. Вы отправляетесь навстречу новому приключению.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.BOOK.title": "Найти вход в замок",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.BOOK.description": "Получите реликвию [gold]Гримуар отпирания[/gold].",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.BOOK.description": "Вы добираетесь до огромного замка, но ни одна дверь [red]не открывается с этой стороны[/red]. Заблудившись, вы вспоминаете о [gold]Гримуаре отпирания[/gold] в своём чемодане. Теперь можно идти куда угодно!",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.MELINA.title": "Поговорить с Мелиной у благодати",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.MELINA.description": "Потеряйте [red]10[/red] макс. ОЗ. Наложите на выбранную карту чары [gold]Яростное Пламя[/gold].",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.MELINA.description": "Одноглазая девушка по имени Мелина помогает найти дорогу. Она кажется доброй. Мелина не раз просит не прикасаться к [red][jitter]Яростному Пламени[/jitter][/red], и вам становится любопытно, в чём же сила этого [red][jitter]Яростного Пламени[/jitter][/red].",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.title": "Продолжить путешествие по Междуземью",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.description": "Добавьте [gold]Комету Азура[/gold] в колоду.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "Как же здорово беззаботно бродить по такому огромному миру! Вы изучаете одно из его сильнейших заклинаний: [blue]Комету Азура[/blue]."
 }

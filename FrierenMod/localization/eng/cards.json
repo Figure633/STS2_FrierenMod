@@ -361,5 +361,7 @@
   "FRIERENMOD-DRAGON_BALL6.description": "Find the remaining {Remaining} [gold]Dragon Balls[/gold] in the Spire. Collect all seven to [gold]summon Shenron[/gold] at a Rest Site!",
   "FRIERENMOD-DRAGON_BALL7.title": "Dragon Ball 7",
   "FRIERENMOD-DRAGON_BALL7.description": "Find the remaining {Remaining} [gold]Dragon Balls[/gold] in the Spire. Collect all seven to [gold]summon Shenron[/gold] at a Rest Site!",
-  "FRIERENMOD-RUST_CLEAN_MAGIC.selectionScreenPrompt": "Choose a card to transform into [gold]Mana[/gold] with [gold]Mana Source[/gold]."
+  "FRIERENMOD-RUST_CLEAN_MAGIC.selectionScreenPrompt": "Choose a card to transform into [gold]Mana[/gold] with [gold]Mana Source[/gold].",
+  "FRIERENMOD-COMET_AZUR.title": "Comet Azur",
+  "FRIERENMOD-COMET_AZUR.description": "[gold]Legendary Spell[/gold].\nDeal {Damage:diff()} damage.\nAt the end of your turn, if this card is in your [gold]Discard Pile[/gold], Exhaust {Mana:diff()} [gold]Mana[/gold] and play this card."
 }

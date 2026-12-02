@@ -10,5 +10,8 @@
   "FRIERENMOD-LOADED_DICE.extraCardText": "При каждом броске повышает шанс выбросить 7 на 15 процентных пунктов.",
   "FRIERENMOD-MANA_SOURCE.title": "Источник маны",
   "FRIERENMOD-MANA_SOURCE.description": "При первом розыгрыше в каждом бою добавляет в [gold]руку[/gold] {Amount} [gold]маны[/gold].",
-  "FRIERENMOD-MANA_SOURCE.extraCardText": "При первом розыгрыше добавляет в [gold]руку[/gold] {Amount} [gold]маны[/gold]."
+  "FRIERENMOD-MANA_SOURCE.extraCardText": "При первом розыгрыше добавляет в [gold]руку[/gold] {Amount} [gold]маны[/gold].",
+  "FRIERENMOD-FRENZIED_FLAME.title": "Яростное Пламя",
+  "FRIERENMOD-FRENZIED_FLAME.description": "Раз за бой при розыгрыше сожгите все карты в [gold]руке[/gold]. Добавьте столько же карт [gold]Маны[/gold] в [gold]руку[/gold].",
+  "FRIERENMOD-FRENZIED_FLAME.extraCardText": "Раз за бой при розыгрыше сожгите все карты в [gold]руке[/gold]. Добавьте столько же карт [gold]Маны[/gold] в [gold]руку[/gold]."
 }

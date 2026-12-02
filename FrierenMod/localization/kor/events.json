@@ -183,5 +183,16 @@
   "FRIERENMOD-LOOK_UP.pages.INITIAL.options.DOWN.title": "발밑을 내려다본다",
   "FRIERENMOD-LOOK_UP.pages.INITIAL.options.DOWN.description": "[gold]75~100골드[/gold]를 얻습니다.",
   "FRIERENMOD-LOOK_UP.pages.UP.description": "확 고개를 들어 올리니 뚝! 목에서 [red]섬뜩한 소리[/red]가 납니다. 그 뒤 몇 시간 동안 하늘만 바라보니 사람들이 당신이 [yellow][sine]깨달음[/sine][/yellow]을 얻었다고 합니다.",
-  "FRIERENMOD-LOOK_UP.pages.DOWN.description": "운이 좋네요! 땅에 흩어진 골드를 발견합니다. [gold][sine]기쁨[/sine][/gold]이 고개를 들고 싶은 [jitter][red]충동[/red][/jitter]을 덮어 버립니다. 이제 안전합니다."
+  "FRIERENMOD-LOOK_UP.pages.DOWN.description": "운이 좋네요! 땅에 흩어진 골드를 발견합니다. [gold][sine]기쁨[/sine][/gold]이 고개를 들고 싶은 [jitter][red]충동[/red][/jitter]을 덮어 버립니다. 이제 안전합니다.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.title": "모험 이야기: 엘든 링",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.description": "첨탑의 [jitter][gold]시공의 균열[/gold][/jitter]을 지난다. 이번에 도착한 곳은 [gold]틈새의 땅[/gold]이다. 멀리 [gold]황금 나무[/gold]가 [wave]눈부시게 빛난다[/wave]. 땅에는 누군가 남긴 메시지가 있다. [sine]인도가 부서져도, 부디 엘데의 왕이 되어 주시길……[/sine] 왕좌에는 별 관심이 없다. 새로운 세계에서 모험을 시작한다.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.BOOK.title": "성의 입구를 찾는다",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.BOOK.description": "유물 [gold]자물쇠를 여는 마법서[/gold]를 얻습니다.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.BOOK.description": "거대한 성에 도착하지만 모든 문이 [red]이쪽에서는 열리지 않는다[/red]. 길을 찾다가 가방 속 [gold]자물쇠를 여는 마법서[/gold]가 떠오른다. 이제 어디든 갈 수 있다!",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.MELINA.title": "축복에서 멜리나와 이야기한다",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.MELINA.description": "최대 체력을 [red]10[/red] 잃습니다. 카드 1장에 [gold]미친 불[/gold]을 부여합니다.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.MELINA.description": "길을 잃은 당신을 외눈의 소녀 멜리나가 이끌어 준다. 좋은 사람인 것 같다. 그녀는 [red][jitter]미친 불[/jitter][/red]을 멀리하라고 몇 번이나 당부하지만, 오히려 그 신비한 [red][jitter]미친 불[/jitter][/red]이 궁금해진다.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.title": "틈새의 땅을 더 둘러본다",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.description": "덱에 [gold]혜성 아줄[/gold]을 추가합니다.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "이렇게 넓은 세상을 마음껏 돌아다니는 건 즐겁다! 이 세계의 강력한 마법, [blue]혜성 아줄[/blue]을 배운다."
 }
