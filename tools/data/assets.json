@@ -6049,8 +6049,8 @@
     "source": "https://www.gamerguides.com/elden-ring-shadow-of-the-erdtree/database/magic/sorceries/comet-azur",
     "source_kind": "external_reference",
     "modified": true,
-    "processing": "FromSoftware 原作法术图标，等比裁为500×380，在原图透明区域补深蓝底色，保留彗星主体。",
-    "sha256": "d497ce9591c48e5913abbab6d8e82965ce3014e0ec0b29cd0fcb486f43acec3d"
+    "processing": "FromSoftware 原作法术图标，等比裁为500×380，在原图透明区域补纯黑底色，整张卡图完全不透明，保留彗星主体。",
+    "sha256": "725cd909235b6148b77783c5682fa03ceeb67feb251e784c61b0c184a2d74ce7"
   },
   {
     "file": "FrierenMod/images/enchantments/FrenziedFlame.png",
