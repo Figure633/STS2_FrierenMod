@@ -56,7 +56,7 @@ public static class Persona5EventTests
         }
 
         var story = Begin();
-        Check(story.CurrentOptions.Count == 3 && story.Title.GetFormattedText() == "冒险物语：Persona5" &&
+        Check(story.CurrentOptions.Count == 3 && story.Title.GetFormattedText() == "冒险物语：女神异闻录5" &&
             story.CurrentOptions.All(o => !o.Description.GetFormattedText().Contains("LOC_ERR")), "标题和三个选项正常");
         bool snapshot = OS.GetCmdlineUserArgs().Contains("--ui-snapshot");
         if (snapshot)
