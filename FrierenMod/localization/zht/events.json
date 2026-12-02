@@ -183,5 +183,16 @@
   "FRIERENMOD-LOOK_UP.pages.INITIAL.options.DOWN.title": "低頭看看地",
   "FRIERENMOD-LOOK_UP.pages.INITIAL.options.DOWN.description": "獲得[gold]75～100金幣[/gold]。",
   "FRIERENMOD-LOOK_UP.pages.UP.description": "你猛地一抬頭，咔嚓！你的脖子發出了[red]嚇人的聲音[/red]，後來的幾個小時裡，你一直注視著天空，別人都說你[yellow][sine]開悟[/sine][/yellow]了。",
-  "FRIERENMOD-LOOK_UP.pages.DOWN.description": "Lucky~你發現了地上散落的金幣，這份[gold][sine]喜悅[/sine][/gold]蓋過了抬頭的[jitter][red]衝動[/red][/jitter]，你安全了。"
+  "FRIERENMOD-LOOK_UP.pages.DOWN.description": "Lucky~你發現了地上散落的金幣，這份[gold][sine]喜悅[/sine][/gold]蓋過了抬頭的[jitter][red]衝動[/red][/jitter]，你安全了。",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.title": "冒險物語：艾爾登法環",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.description": "你在尖塔的[jitter][gold]時空裂隙[/gold][/jitter]中穿梭。這一次，你來到了[gold]交界地[/gold]，遠處的[gold]黃金樹[/gold]散發著[wave]耀眼的光芒[/wave]，地上記錄了某人留下的諫言：[sine]即使引導破碎，也請您當上艾爾登之王……[/sine]你對王座什麼的沒有興趣，準備在異世界開啟新的冒險。",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.BOOK.title": "尋找城堡的正門",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.BOOK.description": "獲得遺物[gold]開鎖魔法之書[/gold]。",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.BOOK.description": "走著走著你來到了一個巨大的城堡，但遇見的每一扇門都[red]不能從這一側打開[/red]。找不到正路的你想起行李箱裡有本[gold]開鎖魔法之書[/gold]，這下想去哪就去哪！",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.MELINA.title": "在賜福旁和梅琳娜交談",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.MELINA.description": "失去[red]10[/red]點最大生命。選擇一張牌，附魔[gold]癲火[/gold]。",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.MELINA.description": "一位獨眼的少女梅琳娜在你迷茫之時引導著你，你覺得她是個好人。她多次勸誡你不要觸碰[red][jitter]癲火[/jitter][/red]，你卻對這個名叫[red][jitter]癲火[/jitter][/red]的神秘力量產生了興趣。",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.title": "繼續在交界地冒險",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.description": "將一張[gold]彗星亞茲勒[/gold]加入你的牌組。",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "在這麼大的世界裡無憂無慮地冒險真是開心！你學會了這個世界裡無比強大的魔法：[blue]彗星亞茲勒[/blue]。"
 }

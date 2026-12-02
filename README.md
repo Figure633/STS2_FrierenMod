@@ -1,6 +1,8 @@
 # FrierenMod STS2
 
-《杀戮尖塔2》的芙莉莲模组，移植自[一代模组](https://steamcommunity.com/sharedfiles/filedetails/?id=3164722329)。当前版本 **0.13.23**，开发中。
+《杀戮尖塔2》的芙莉莲模组，移植自[一代模组](https://steamcommunity.com/sharedfiles/filedetails/?id=3164722329)。当前版本 **0.13.24**，开发中。
+
+0.13.24 新增冒险物语：艾尔登法环，包含开锁魔法之书、癫火附魔与彗星亚兹勒。
 
 0.13.23 调整 mua! 成就：使用芙莉莲在冒险中见过三件指定遗物即可解锁。
 

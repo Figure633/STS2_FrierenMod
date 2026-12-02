@@ -183,5 +183,16 @@
   "FRIERENMOD-LOOK_UP.pages.INITIAL.options.DOWN.title": "Look at the ground",
   "FRIERENMOD-LOOK_UP.pages.INITIAL.options.DOWN.description": "Gain [gold]75–100 Gold[/gold].",
   "FRIERENMOD-LOOK_UP.pages.UP.description": "You throw your head back. Crack! Your neck makes an [red]alarming sound[/red]. For the next few hours, you can only stare at the sky. Everyone says you have reached [yellow][sine]enlightenment[/sine][/yellow].",
-  "FRIERENMOD-LOOK_UP.pages.DOWN.description": "Lucky~ You spot coins scattered on the ground. The [gold][sine]joy[/sine][/gold] of finding them overcomes your [jitter][red]urge[/red][/jitter] to look up. You are safe."
+  "FRIERENMOD-LOOK_UP.pages.DOWN.description": "Lucky~ You spot coins scattered on the ground. The [gold][sine]joy[/sine][/gold] of finding them overcomes your [jitter][red]urge[/red][/jitter] to look up. You are safe.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.title": "Adventure: Elden Ring",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.description": "You slip through a [jitter][gold]rift in spacetime[/gold][/jitter] in the Spire. This time you reach the [gold]Lands Between[/gold]. The [gold]Erdtree[/gold] [wave]shines[/wave] in the distance. Someone has left a message: [sine]Even if guidance is shattered, please become Elden Lord…[/sine] You have little interest in the throne and set out on a new adventure.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.BOOK.title": "Look for the castle entrance",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.BOOK.description": "Obtain the [gold]Unlocking Grimoire[/gold].",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.BOOK.description": "You come to an enormous castle, only to find that every door [red]does not open from this side[/red]. Then you remember the [gold]Unlocking Grimoire[/gold] in your suitcase. Now you can go wherever you like!",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.MELINA.title": "Speak to Melina at the grace",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.MELINA.description": "Lose [red]10[/red] Max HP. Choose a card to Enchant with [gold]Frenzied Flame[/gold].",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.MELINA.description": "A one-eyed girl named Melina guides you when you lose your way. She seems kind. She warns you repeatedly to stay away from the [red][jitter]Frenzied Flame[/jitter][/red]. Naturally, you grow curious about this mysterious [red][jitter]Frenzied Flame[/jitter][/red].",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.title": "Keep exploring the Lands Between",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.description": "Add [gold]Comet Azur[/gold] to your Deck.",
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "Roaming such a vast world without a care is wonderful! You learn one of its most powerful spells: [blue]Comet Azur[/blue]."
 }

@@ -10,5 +10,8 @@
   "FRIERENMOD-LOADED_DICE.extraCardText": "每次投出7点的概率提高15%。",
   "FRIERENMOD-MANA_SOURCE.title": "魔力源",
   "FRIERENMOD-MANA_SOURCE.description": "每场战斗第一次打出此牌时，在[gold]手牌[/gold]中生成{Amount}张[gold]魔力[/gold]。",
-  "FRIERENMOD-MANA_SOURCE.extraCardText": "首次打出时，在[gold]手牌[/gold]中生成{Amount}张[gold]魔力[/gold]。"
+  "FRIERENMOD-MANA_SOURCE.extraCardText": "首次打出时，在[gold]手牌[/gold]中生成{Amount}张[gold]魔力[/gold]。",
+  "FRIERENMOD-FRENZIED_FLAME.title": "癫火",
+  "FRIERENMOD-FRENZIED_FLAME.description": "每场战斗仅1次。打出后，消耗你的全部[gold]手牌[/gold]，将等量的[gold]魔力[/gold]加入[gold]手牌[/gold]。",
+  "FRIERENMOD-FRENZIED_FLAME.extraCardText": "每场战斗仅1次。打出后，消耗你的全部[gold]手牌[/gold]，将等量的[gold]魔力[/gold]加入[gold]手牌[/gold]。"
 }

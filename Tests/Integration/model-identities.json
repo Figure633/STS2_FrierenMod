@@ -317,5 +317,9 @@
   "FrierenMod.Scripts.Relics.SacredSnowCrystal": "RELIC.SACRED_SNOW_CRYSTAL",
   "FrierenMod.Scripts.Relics.Skycleaver": "RELIC.SKYCLEAVER",
   "FrierenMod.Scripts.Relics.WeatheredHelmet": "RELIC.WEATHERED_HELMET",
-  "FrierenMod.Scripts.Rewards.DragonBallRewardHooks": "SINGLETON.DRAGON_BALL_REWARD_HOOKS"
+  "FrierenMod.Scripts.Rewards.DragonBallRewardHooks": "SINGLETON.DRAGON_BALL_REWARD_HOOKS",
+  "FrierenMod.Scripts.Cards.CometAzur": "CARD.COMET_AZUR",
+  "FrierenMod.Scripts.Enchantments.FrenziedFlame": "ENCHANTMENT.FRENZIED_FLAME",
+  "FrierenMod.Scripts.Events.EldenRingAdventure": "EVENT.ELDEN_RING_ADVENTURE",
+  "FrierenMod.Scripts.Relics.UnlockingGrimoire": "RELIC.UNLOCKING_GRIMOIRE"
 }

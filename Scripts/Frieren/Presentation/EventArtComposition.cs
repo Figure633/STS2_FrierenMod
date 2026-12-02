@@ -25,6 +25,7 @@ public sealed class EventArtComposition
         HollowKnightAdventure => Catalog.Value["BugKnight"],
         JojoAdventure => Catalog.Value["jojo"],
         DragonBallAdventure => Catalog.Value["DragonBall"],
+        EldenRingAdventure => Catalog.Value["elderRing"],
         LookUp => Catalog.Value["LookUp"],
         SealingOreMine mine => new(){FullScene=mine.ArtIndex is 0 or 1},
         _ => new()
