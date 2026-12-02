@@ -22,11 +22,11 @@ public static class FrierenCardFrames
         string kind = card.Type switch { CardType.Attack => "attack", CardType.Power => "power", _ => "skill" };
         // 一代因子、魔具和魔力共用紫色卡背，七张 FRIEREN_FERN_CARD 另用双色卡背。
         bool shared = IsShared(card);
-        string style = card is CometAzur ? "comet" : card is FactorCard or MagicPropCard or IManaCard ? "magic" : shared ? "shared" : "frieren";
+        string style = card is FactorCard or MagicPropCard or IManaCard ? "magic" : shared ? "shared" : "frieren";
         var key = (kind, style);
         if (Frames.TryGetValue(key, out var cached)) return cached;
 
-        string file = style switch { "magic" => "magic", "comet" => "frieren_attack", _ => $"{style}_{kind}" };
+        string file = style == "magic" ? style : $"{style}_{kind}";
         var texture = GD.Load<AtlasTexture>($"res://FrierenMod/images/card_frames/{file}.tres");
         var native = GD.Load<AtlasTexture>($"res://images/atlases/ui_atlas.sprites/card/card_frame_{kind}_s.tres");
         var material = new ShaderMaterial { Shader = GD.Load<Shader>("res://FrierenMod/shaders/legacy_card_frame.gdshader") };
@@ -36,7 +36,6 @@ public static class FrierenCardFrames
         material.SetShaderParameter("frame_atlas", native.Atlas);
         material.SetShaderParameter("frame_region", new Vector4(native.Region.Position.X / nativeSize.X,
             native.Region.Position.Y / nativeSize.Y, native.Region.Size.X / nativeSize.X, native.Region.Size.Y / nativeSize.Y));
-        if (card is CometAzur) material.SetShaderParameter("golden_frame", true);
         return Frames[key] = (texture, material);
     }
 }

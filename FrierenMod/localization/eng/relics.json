@@ -93,6 +93,6 @@
   "FRIERENMOD-ROTTING_SAGE_SKULL.description": "Upon pickup, choose 3 cards in your [gold]Deck[/gold] to enchant with [gold]Mana Source 3[/gold].",
   "FRIERENMOD-ROTTING_SAGE_SKULL.flavor": "The great demon [gold]Qual[/gold], known as the [red]Sage of Corruption[/red], created [gold]“Killing Magic” (Zoltraak)[/gold]. [gold]Frieren[/gold] sealed him away during her journey with the hero party, then defeated [gold]Qual[/gold] with [purple]Fern[/purple] 80 years later.",
   "FRIERENMOD-UNLOCKING_GRIMOIRE.title": "Unlocking Grimoire",
-  "FRIERENMOD-UNLOCKING_GRIMOIRE.description": "Starts with 1 charge. Spend 1 charge to travel to any location on the next floor. Gain 1 charge when you win an Elite combat.",
-  "FRIERENMOD-UNLOCKING_GRIMOIRE.flavor": ""
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.description": "You have 1 chance to ignore your current path. Gain another charge each time you defeat an Elite.",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.flavor": "A little trick like this is no match for a mage."
 }

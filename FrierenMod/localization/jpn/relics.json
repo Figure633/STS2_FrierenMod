@@ -93,6 +93,6 @@
   "FRIERENMOD-ROTTING_SAGE_SKULL.description": "獲得時、[gold]デッキ[/gold]のカードを3枚選び、[gold]魔力源3[/gold]を付与する。",
   "FRIERENMOD-ROTTING_SAGE_SKULL.flavor": "[red]腐敗の賢老[/red]と呼ばれた大魔族[gold]クヴァール[/gold]は、[gold]人を殺す魔法〈ゾルトラーク〉[/gold]を編み出した。[gold]フリーレン[/gold]は勇者一行と旅をしていた頃に彼を封印し、80年後に[purple]フェルン[/purple]とともに[gold]クヴァール[/gold]を倒した。",
   "FRIERENMOD-UNLOCKING_GRIMOIRE.title": "開錠の魔導書",
-  "FRIERENMOD-UNLOCKING_GRIMOIRE.description": "チャージ1で開始する。チャージ1を消費して、次の階の好きな地点へ移動できる。エリート戦に勝つたびにチャージ1を得る。",
-  "FRIERENMOD-UNLOCKING_GRIMOIRE.flavor": ""
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.description": "現在のルートを無視して進める回数が1回ある。エリートを倒すたびに1回分チャージする。",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.flavor": "この程度の仕掛けで魔法使いは止められない。"
 }

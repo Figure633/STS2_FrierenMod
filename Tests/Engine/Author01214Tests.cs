@@ -131,11 +131,20 @@ public static class Author01214Tests
             Check(other.PlayerCombatState!.AllPiles.All(pile=>pile.Cards.Count==0),"复制魔法不影响队友库存："+slot);
         }
         await Reset();var net=New<ArcaneNet>();await CardPileCmd.Add(net,PileType.Hand);Check(net.EnergyCost.GetWithModifiers(CostModifiers.All)==10,"天罗地网初始10费");
+        Check(New<ArcaneNet>(true).EnergyCost.GetWithModifiers(CostModifiers.All)==8,"天罗地网升级后初始8费");
         void RecordMana(Player owner){var mana=combat.CreateCard<Mana>(owner);CombatManager.Instance.History.CardPlayStarted(combat,CombatTestState.NewPlay(mana,null,PileType.Exhaust,new ResourceInfo{EnergySpent=0,EnergyValue=0,StarsSpent=0,StarValue=0}));}
         RecordMana(p);RecordMana(other);RecordMana(p);Check(net.EnergyCost.GetWithModifiers(CostModifiers.All)==8,"天罗仅计算本人同调，不计算队友");
         AccessTools.Property(typeof(CombatState),nameof(CombatState.RoundNumber)).SetValue(combat,2);Check(net.EnergyCost.GetWithModifiers(CostModifiers.All)==8,"跨回合保留本场同调计数");
         for(int i=0;i<12;i++)RecordMana(p);Check(net.EnergyCost.GetWithModifiers(CostModifiers.All)==0,"天罗费用下限0");
-        foreach(bool up in new[]{false,true}){var c=New<ArcaneNet>(up);var before=enemies.Select(e=>e.CurrentHp).ToArray();await Use(c);Check(enemies.Select((e,i)=>before[i]-e.CurrentHp).All(n=>n==(up?24:19)),"天罗群伤普通／升级："+up);}
+        foreach (bool upgraded in new[] { false, true }) {
+            await Reset();
+            var card = New<ArcaneNet>(upgraded);
+            var before = enemies.Select(enemy => enemy.CurrentHp).ToArray();
+            await Use(card);
+            var damage = enemies.Select((enemy, i) => before[i] - enemy.CurrentHp).ToArray();
+            Check(card.DynamicVars.Damage.BaseValue == 28 && damage.All(amount => amount == 28),
+                $"天罗地网群伤28（升级={upgraded}，实测={string.Join("、", damage)}）");
+        }
         foreach(bool up in new[]{false,true}){
             await Reset();var target=New<Imagination>();await CardPileCmd.Add(target,PileType.Hand);selector.PrepareToSelect(new[]{0});var memory=New<MemoryTransferSpell>(up);hp=enemies[0].CurrentHp;await Use(memory);
             Check(hp-enemies[0].CurrentHp==14&&target.EnergyCost.GetWithModifiers(CostModifiers.All)==(up?0:1),"记忆让渡14伤害与单张本回合减费："+up);
