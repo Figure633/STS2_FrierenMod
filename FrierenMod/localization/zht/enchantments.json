@@ -13,5 +13,8 @@
   "FRIERENMOD-MANA_SOURCE.extraCardText": "首次打出時，在[gold]手牌[/gold]中生成{Amount}張[gold]魔力[/gold]。",
   "FRIERENMOD-FRENZIED_FLAME.title": "癲火",
   "FRIERENMOD-FRENZIED_FLAME.description": "每場戰鬥僅1次。打出後，消耗你的全部[gold]手牌[/gold]，將等量的[gold]魔力[/gold]加入[gold]手牌[/gold]。",
-  "FRIERENMOD-FRENZIED_FLAME.extraCardText": "每場戰鬥僅1次。打出後，消耗你的全部[gold]手牌[/gold]，將等量的[gold]魔力[/gold]加入[gold]手牌[/gold]。"
+  "FRIERENMOD-FRENZIED_FLAME.extraCardText": "每場戰鬥僅1次。打出後，消耗你的全部[gold]手牌[/gold]，將等量的[gold]魔力[/gold]加入[gold]手牌[/gold]。",
+  "FRIERENMOD-ONE_MORE.title": "One More!",
+  "FRIERENMOD-ONE_MORE.description": "本場戰鬥此牌第一次斬殺時，回合結束後獲得一個額外回合。",
+  "FRIERENMOD-ONE_MORE.extraCardText": "本場戰鬥此牌第一次斬殺時，回合結束後獲得一個額外回合。"
 }

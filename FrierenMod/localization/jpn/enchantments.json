@@ -13,5 +13,8 @@
   "FRIERENMOD-MANA_SOURCE.extraCardText": "初めてプレイした時、[gold]魔力[/gold]を{Amount}枚[gold]手札[/gold]に加える。",
   "FRIERENMOD-FRENZIED_FLAME.title": "狂い火",
   "FRIERENMOD-FRENZIED_FLAME.description": "戦闘中1回、プレイ時に[gold]手札[/gold]をすべて廃棄する。同じ枚数の[gold]魔力[/gold]を[gold]手札[/gold]に加える。",
-  "FRIERENMOD-FRENZIED_FLAME.extraCardText": "戦闘中1回、プレイ時に[gold]手札[/gold]をすべて廃棄する。同じ枚数の[gold]魔力[/gold]を[gold]手札[/gold]に加える。"
+  "FRIERENMOD-FRENZIED_FLAME.extraCardText": "戦闘中1回、プレイ時に[gold]手札[/gold]をすべて廃棄する。同じ枚数の[gold]魔力[/gold]を[gold]手札[/gold]に加える。",
+  "FRIERENMOD-ONE_MORE.title": "One More!",
+  "FRIERENMOD-ONE_MORE.description": "戦闘中、このカードで初めて敵を倒した時、ターン終了後に追加ターンを1回得る。",
+  "FRIERENMOD-ONE_MORE.extraCardText": "戦闘中、このカードで初めて敵を倒した時、ターン終了後に追加ターンを1回得る。"
 }

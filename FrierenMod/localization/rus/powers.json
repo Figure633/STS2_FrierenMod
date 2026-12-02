@@ -134,5 +134,7 @@
   "FRIERENMOD-SEALING_ORE_POWER.description": "Вы не можете [gold]воспевать[/gold].",
   "FRIERENMOD-SHAPE_OF_UNN_POWER.title": "Форма Унн",
   "FRIERENMOD-SHAPE_OF_UNN_POWER.description": "После воспевания восстанавливает здоровье по числу формы Унн и снимает этот эффект.",
-  "FRIERENMOD-SHAPE_OF_UNN_POWER.smartDescription": "После воспевания восстанавливает {Amount} здоровья и снимает этот эффект."
+  "FRIERENMOD-SHAPE_OF_UNN_POWER.smartDescription": "После воспевания восстанавливает {Amount} здоровья и снимает этот эффект.",
+  "FRIERENMOD-ONE_MORE_TURN_POWER.title": "One More!",
+  "FRIERENMOD-ONE_MORE_TURN_POWER.description": "После окончания хода получите дополнительные ходы ({Amount})."
 }

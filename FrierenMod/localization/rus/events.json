@@ -194,5 +194,16 @@
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.MELINA.description": "Одноглазая девушка по имени Мелина помогает найти дорогу. Она кажется доброй. Мелина не раз просит не прикасаться к [red][jitter]Яростному Пламени[/jitter][/red], и вам становится любопытно, в чём же сила этого [red][jitter]Яростного Пламени[/jitter][/red].",
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.title": "Продолжить путешествие по Междуземью",
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.description": "Добавьте [gold]Комету Азура[/gold] в колоду.",
-  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "Как же здорово беззаботно бродить по такому огромному миру! Вы изучаете одно из его сильнейших заклинаний: [blue]Комету Азура[/blue]."
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "Как же здорово беззаботно бродить по такому огромному миру! Вы изучаете одно из его сильнейших заклинаний: [blue]Комету Азура[/blue].",
+  "FRIERENMOD-PERSONA5_ADVENTURE.title": "Приключение: Persona5",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.description": "Вы проходите сквозь [jitter][gold]пространственно-временной разлом[/gold][/jitter] в Шпиле. На этот раз вы попадаете в шумный мегаполис [gold]Токио[/gold]. Вы принимаете приглашение [gold]Призрачных похитителей сердец[/gold] и, как и они, надеваете маску. [wave]Пора похищать сердца![/wave]",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.CALLING_CARD.title": "Отправить разработчику предупреждение",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.CALLING_CARD.description": "Улучшите 2 случайные карты.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.CALLING_CARD.description": "В этом мире любят видеоигры. Вы увлекаетесь [gold]Slay the Spire[/gold], но обновления раз за разом разочаровывают. В сердцах вы отправляете разработчику [red]письмо с предупреждением[/red]. Спустя несколько дней игровые персонажи внезапно становятся сильнее.\n\n[center]Высокомерному создателю игр,\nгосподину Энтони\nВы усиливаете чудовищ, ослабляете игроков и творите произвол.\nНам известно, что вы делаете.\nМы исправим ваши искажённые желания\nи заставим вас признаться в собственных преступлениях.[/center]",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.BONDS.title": "Укрепить связь с товарищами",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.BONDS.description": "Наложите чары [gold]One More![/gold] на одну атаку.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.BONDS.description": "Вместе с Призрачными похитителями вы многому учитесь и начинаете лучше понимать людей. Вернувшись в Шпиль, вы решаете научить Ферн и Штарка [gold]передаче эстафеты[/gold].",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.SLEEP.title": "Давай сегодня уже спать",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.SLEEP.description": "Восстановите [green]15[/green] ОЗ.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.SLEEP.description": "У вас ещё много дел, но говорящий чёрный кот требует, чтобы вы отдохнули. Придётся отложить всё до завтра."
 }

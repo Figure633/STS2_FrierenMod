@@ -134,5 +134,7 @@
   "FRIERENMOD-SEALING_ORE_POWER.description": "[gold]영창[/gold]할 수 없습니다.",
   "FRIERENMOD-SHAPE_OF_UNN_POWER.title": "우운의 형상",
   "FRIERENMOD-SHAPE_OF_UNN_POWER.description": "영창 후 우운의 형상 수치만큼 체력을 회복하고 이 파워를 제거합니다.",
-  "FRIERENMOD-SHAPE_OF_UNN_POWER.smartDescription": "영창 후 체력을 {Amount} 회복하고 이 파워를 제거합니다."
+  "FRIERENMOD-SHAPE_OF_UNN_POWER.smartDescription": "영창 후 체력을 {Amount} 회복하고 이 파워를 제거합니다.",
+  "FRIERENMOD-ONE_MORE_TURN_POWER.title": "One More!",
+  "FRIERENMOD-ONE_MORE_TURN_POWER.description": "턴이 끝난 뒤 추가 턴을 {Amount}번 얻습니다."
 }

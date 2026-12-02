@@ -323,5 +323,8 @@
   "FrierenMod.Scripts.Cards.CometAzur": "CARD.COMET_AZUR",
   "FrierenMod.Scripts.Enchantments.FrenziedFlame": "ENCHANTMENT.FRENZIED_FLAME",
   "FrierenMod.Scripts.Events.EldenRingAdventure": "EVENT.ELDEN_RING_ADVENTURE",
-  "FrierenMod.Scripts.Relics.UnlockingGrimoire": "RELIC.UNLOCKING_GRIMOIRE"
+  "FrierenMod.Scripts.Relics.UnlockingGrimoire": "RELIC.UNLOCKING_GRIMOIRE",
+  "FrierenMod.Scripts.Events.Persona5Adventure": "EVENT.PERSONA5_ADVENTURE",
+  "FrierenMod.Scripts.Enchantments.OneMore": "ENCHANTMENT.ONE_MORE",
+  "FrierenMod.Scripts.Powers.OneMoreTurnPower": "POWER.ONE_MORE_TURN_POWER"
 }

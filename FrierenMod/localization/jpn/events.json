@@ -194,5 +194,16 @@
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.MELINA.description": "道に迷うあなたを、片目の少女メリナが導いてくれる。親切な人のようだ。[red][jitter]狂い火[/jitter][/red]に触れるなと何度も忠告されるが、あなたはその不思議な[red][jitter]狂い火[/jitter][/red]に興味を持つ。",
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.title": "狭間の地の冒険を続ける",
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.description": "[gold]彗星アズール[/gold]をデッキに加える。",
-  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "こんな広い世界を気ままに旅するのは楽しい！ この世界でとても強力な魔法、[blue]彗星アズール[/blue]を覚えた。"
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "こんな広い世界を気ままに旅するのは楽しい！ この世界でとても強力な魔法、[blue]彗星アズール[/blue]を覚えた。",
+  "FRIERENMOD-PERSONA5_ADVENTURE.title": "冒険物語：Persona5",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.description": "尖塔の[jitter][gold]時空の裂け目[/gold][/jitter]を抜ける。今度たどり着いたのは、人や車が行き交う大都市[gold]東京[/gold]だ。[gold]心の怪盗団[/gold]の誘いに乗り、彼らと同じように仮面をつける。[wave]心を盗む時間だ！[/wave]",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.CALLING_CARD.title": "ゲーム制作者に予告状を送る",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.CALLING_CARD.description": "ランダムなカード2枚をアップグレードする。",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.CALLING_CARD.description": "この世界ではテレビゲームが盛んだ。あなたは[gold]『Slay the Spire』[/gold]に夢中になるが、アップデートにはいつも納得がいかない。ついに怒って制作者へ[red]予告状[/red]を送ると、数日後、プレイヤーが使うキャラクターが急に強化された。\n\n[center]傲慢なゲーム制作者\nアンソニー殿\n敵を強くし、プレイヤーを弱くする横暴。\nお前の所業はすべて承知している。\n我々はお前の歪んだ欲望を正し、\nその罪を自らの口で告白させる。[/center]",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.BONDS.title": "仲間との絆を深める",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.BONDS.description": "アタック1枚に[gold]One More![/gold]を付与する。",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.BONDS.description": "怪盗団と協力する日々で多くを学び、人間への理解も深まった。尖塔に戻ったら、フェルンとシュタルクにも[gold]バトンタッチ[/gold]の戦術を教えよう。",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.SLEEP.title": "今日はもう寝よう",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.SLEEP.description": "HPを[green]15[/green]回復する。",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.SLEEP.description": "やりたいことは山ほどあるが、しゃべる黒猫がどうしても休めと言う。仕方ない、続きは明日にしよう。"
 }

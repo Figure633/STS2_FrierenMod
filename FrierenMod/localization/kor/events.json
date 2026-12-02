@@ -194,5 +194,16 @@
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.MELINA.description": "길을 잃은 당신을 외눈의 소녀 멜리나가 이끌어 준다. 좋은 사람인 것 같다. 그녀는 [red][jitter]미친 불[/jitter][/red]을 멀리하라고 몇 번이나 당부하지만, 오히려 그 신비한 [red][jitter]미친 불[/jitter][/red]이 궁금해진다.",
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.title": "틈새의 땅을 더 둘러본다",
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.description": "덱에 [gold]혜성 아줄[/gold]을 추가합니다.",
-  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "이렇게 넓은 세상을 마음껏 돌아다니는 건 즐겁다! 이 세계의 강력한 마법, [blue]혜성 아줄[/blue]을 배운다."
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "이렇게 넓은 세상을 마음껏 돌아다니는 건 즐겁다! 이 세계의 강력한 마법, [blue]혜성 아줄[/blue]을 배운다.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.title": "모험 이야기: Persona5",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.description": "첨탑의 [jitter][gold]시공의 균열[/gold][/jitter]을 지난다. 이번에 도착한 곳은 사람과 차로 북적이는 대도시 [gold]도쿄[/gold]다. [gold]마음의 괴도단[/gold]의 초대를 받아 그들처럼 가면을 쓴다. [wave]마음을 훔칠 시간이다![/wave]",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.CALLING_CARD.title": "게임 개발자에게 예고장을 보낸다",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.CALLING_CARD.description": "무작위 카드 2장을 강화합니다.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.CALLING_CARD.description": "이 세계에서는 비디오 게임이 인기다. 당신은 [gold]슬레이 더 스파이어[/gold]에 푹 빠지지만 업데이트는 번번이 마음에 들지 않는다. 화가 나 개발자에게 [red]예고장[/red]을 보낸다. 며칠 뒤 플레이어 캐릭터가 갑자기 강해진다.\n\n[center]오만한 게임 제작자\n앤서니 귀하\n괴물을 강화하고 플레이어를 약화시키는 독단.\n당신의 행실은 이미 알고 있다.\n우리는 당신의 뒤틀린 욕망을 바로잡고\n직접 죄를 고백하게 하겠다.[/center]",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.BONDS.title": "동료와 유대를 쌓는다",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.BONDS.description": "공격 카드 1장에 [gold]One More![/gold]를 부여합니다.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.BONDS.description": "괴도단과 함께하는 동안 많은 것을 배웠고 인간에 대한 이해도 깊어졌다. 첨탑으로 돌아가면 페른과 슈타르크에게 [gold]배턴 터치[/gold] 전술을 전해 주기로 한다.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.SLEEP.title": "오늘은 이제 자자",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.SLEEP.description": "체력을 [green]15[/green] 회복합니다.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.SLEEP.description": "하고 싶은 일은 많지만 말을 하는 검은 고양이가 자꾸 쉬라고 한다. 어쩔 수 없이 내일로 미룬다."
 }
