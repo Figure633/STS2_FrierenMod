@@ -13,5 +13,8 @@
   "FRIERENMOD-MANA_SOURCE.extraCardText": "The first time this is played, create {Amount} [gold]Mana[/gold] in your [gold]Hand[/gold].",
   "FRIERENMOD-FRENZIED_FLAME.title": "Frenzied Flame",
   "FRIERENMOD-FRENZIED_FLAME.description": "Once per combat, when played, Exhaust your entire [gold]Hand[/gold]. Add that many [gold]Mana[/gold] into your [gold]Hand[/gold].",
-  "FRIERENMOD-FRENZIED_FLAME.extraCardText": "Once per combat, when played, Exhaust your entire [gold]Hand[/gold]. Add that many [gold]Mana[/gold] into your [gold]Hand[/gold]."
+  "FRIERENMOD-FRENZIED_FLAME.extraCardText": "Once per combat, when played, Exhaust your entire [gold]Hand[/gold]. Add that many [gold]Mana[/gold] into your [gold]Hand[/gold].",
+  "FRIERENMOD-ONE_MORE.title": "One More!",
+  "FRIERENMOD-ONE_MORE.description": "The first time this card strikes a killing blow each combat, take an extra turn after this turn ends.",
+  "FRIERENMOD-ONE_MORE.extraCardText": "The first time this card strikes a killing blow each combat, take an extra turn after this turn ends."
 }

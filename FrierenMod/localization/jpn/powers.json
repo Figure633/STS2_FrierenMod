@@ -134,5 +134,7 @@
   "FRIERENMOD-SEALING_ORE_POWER.description": "[gold]詠唱[/gold]できない。",
   "FRIERENMOD-SHAPE_OF_UNN_POWER.title": "ウヌの形態",
   "FRIERENMOD-SHAPE_OF_UNN_POWER.description": "詠唱した後、ウヌの形態に等しいHPを回復し、このパワーを取り除く。",
-  "FRIERENMOD-SHAPE_OF_UNN_POWER.smartDescription": "詠唱した後、HPを{Amount}回復し、このパワーを取り除く。"
+  "FRIERENMOD-SHAPE_OF_UNN_POWER.smartDescription": "詠唱した後、HPを{Amount}回復し、このパワーを取り除く。",
+  "FRIERENMOD-ONE_MORE_TURN_POWER.title": "One More!",
+  "FRIERENMOD-ONE_MORE_TURN_POWER.description": "ターン終了後に追加ターンを{Amount}回得る。"
 }

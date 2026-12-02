@@ -6075,5 +6075,14 @@
     "modified": true,
     "processing": "沿开锁魔法书图标的透明轮廓生成原生选中描边。",
     "sha256": "b3bcee15ff890210c8e0ac3cb7ff21271ccd9d6a39028ae3943552661c33a2eb"
+  },
+  {
+    "file": "FrierenMod/images/enchantments/OneMore.png",
+    "source": "FrierenMod/images/events/Previewp5r.png",
+    "source_kind": "author_provided",
+    "modified": true,
+    "processing": "从作者提供的 Persona5 联动插画裁取面具局部，用于附魔和额外回合状态，保留圆形透明边缘。",
+    "sha256": "20b01c52516d69c640da33e7accf8fa7601fb6d432cf013b9207749ca2c5bb5e",
+    "credit_record": "FrierenMod/data/event_art.json#p5r"
   }
 ]

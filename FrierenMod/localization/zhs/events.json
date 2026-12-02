@@ -194,5 +194,16 @@
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.MELINA.description": "一位独眼的少女梅琳娜在你迷茫之时引导着你，你觉得她是个好人。她多次劝诫你不要触碰[red][jitter]癫火[/jitter][/red]，你却对这个名叫[red][jitter]癫火[/jitter][/red]的神秘力量产生了兴趣。",
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.title": "继续在交界地冒险",
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.description": "将一张[gold]彗星亚兹勒[/gold]加入你的牌组。",
-  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "在这么大个世界里无忧无虑的冒险真是开心！你学会了这个世界里无比强大的魔法：[blue]彗星亚兹勒[/blue]。"
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "在这么大个世界里无忧无虑的冒险真是开心！你学会了这个世界里无比强大的魔法：[blue]彗星亚兹勒[/blue]。",
+  "FRIERENMOD-PERSONA5_ADVENTURE.title": "冒险物语：Persona5",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.description": "你在尖塔的[jitter][gold]时空裂隙[/gold][/jitter]中穿梭。这一次，你来到了名叫[gold]东京[/gold]的大都市，街上车水马龙好不热闹。你接受了[gold]心之怪盗团[/gold]的邀请，和他们一样戴上了面具，\n[wave]偷心时间到！[/wave]",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.CALLING_CARD.title": "写一封预告信给游戏作者",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.CALLING_CARD.description": "随机升级两张牌。",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.CALLING_CARD.description": "这个世界里电子游戏盛行，你沉迷于游戏[gold]《杀戮尖塔》[/gold]，但是游戏的更新常常令人不满意，一怒之下你给游戏作者发了一封[red]偷心预告信[/red]，没过几天，游戏中的角色猛地加强了。\n\n[center]傲慢的游戏制作人\n安东尼阁下\n增强怪物削弱玩家，独断专行为所欲为\n你的所作所为我等已经知晓\n我们将纠正你扭曲的欲望\n让你亲口告白自己的罪行[/center]",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.BONDS.title": "与伙伴培养羁绊",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.BONDS.description": "为一张攻击牌附魔[gold]One More![/gold]。",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.BONDS.description": "你在和怪盗团联手的日子里学到了很多，对人类的了解也更上一层楼。回到塔内，你决定把[gold]换手[/gold]的战术也传授给菲伦和修塔尔克。",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.SLEEP.title": "今天就先睡觉吧",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.SLEEP.description": "回复[green]15[/green]点生命。",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.SLEEP.description": "你有很多事想做，但是这个会说话的黑猫非得让你休息，没办法，只好明天再干了。"
 }

@@ -134,5 +134,7 @@
   "FRIERENMOD-SEALING_ORE_POWER.description": "You cannot [gold]Chant[/gold].",
   "FRIERENMOD-SHAPE_OF_UNN_POWER.title": "Shape of Unn",
   "FRIERENMOD-SHAPE_OF_UNN_POWER.description": "After you [gold]Chant[/gold], heal HP equal to your [gold]Shape of Unn[/gold], then remove this Power.",
-  "FRIERENMOD-SHAPE_OF_UNN_POWER.smartDescription": "After you [gold]Chant[/gold], heal {Amount} HP, then remove this Power."
+  "FRIERENMOD-SHAPE_OF_UNN_POWER.smartDescription": "After you [gold]Chant[/gold], heal {Amount} HP, then remove this Power.",
+  "FRIERENMOD-ONE_MORE_TURN_POWER.title": "One More!",
+  "FRIERENMOD-ONE_MORE_TURN_POWER.description": "Take {Amount} extra turn(s) after this turn ends."
 }

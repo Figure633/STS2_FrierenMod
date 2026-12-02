@@ -194,5 +194,16 @@
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.MELINA.description": "A one-eyed girl named Melina guides you when you lose your way. She seems kind. She warns you repeatedly to stay away from the [red][jitter]Frenzied Flame[/jitter][/red]. Naturally, you grow curious about this mysterious [red][jitter]Frenzied Flame[/jitter][/red].",
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.title": "Keep exploring the Lands Between",
   "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.INITIAL.options.COMET.description": "Add [gold]Comet Azur[/gold] to your Deck.",
-  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "Roaming such a vast world without a care is wonderful! You learn one of its most powerful spells: [blue]Comet Azur[/blue]."
+  "FRIERENMOD-ELDEN_RING_ADVENTURE.pages.COMET.description": "Roaming such a vast world without a care is wonderful! You learn one of its most powerful spells: [blue]Comet Azur[/blue].",
+  "FRIERENMOD-PERSONA5_ADVENTURE.title": "Adventure: Persona5",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.description": "You slip through a [jitter][gold]rift in spacetime[/gold][/jitter] in the Spire. This time, you arrive in the bustling city of [gold]Tokyo[/gold]. You take up the [gold]Phantom Thieves of Hearts[/gold] on their invitation and put on a mask of your own. [wave]It's time to steal some hearts![/wave]",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.CALLING_CARD.title": "Send the developer a calling card",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.CALLING_CARD.description": "Upgrade 2 random cards.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.CALLING_CARD.description": "Video games are hugely popular here. You get hooked on [gold]Slay the Spire[/gold], but its updates keep disappointing you. In a fit of anger, you send the developer a [red]calling card[/red]. A few days later, the playable characters receive a sudden buff.\n\n[center]To the arrogant game producer,\nMr. Anthony\nYou buff monsters, nerf players, and do as you please.\nWe know what you have done.\nWe will correct your distorted desires\nand make you confess your crimes.[/center]",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.BONDS.title": "Deepen your bonds",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.BONDS.description": "Enchant an Attack with [gold]One More![/gold].",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.BONDS.description": "Working with the Phantom Thieves teaches you a great deal about humans. When you return to the Spire, you decide to pass the [gold]Baton Pass[/gold] technique on to Fern and Stark.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.SLEEP.title": "Let's just go to sleep today",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.INITIAL.options.SLEEP.description": "Heal [green]15[/green] HP.",
+  "FRIERENMOD-PERSONA5_ADVENTURE.pages.SLEEP.description": "You have plenty to do, but the talking black cat insists you get some rest. It will all have to wait until tomorrow."
 }

@@ -13,5 +13,8 @@
   "FRIERENMOD-MANA_SOURCE.extraCardText": "처음 사용 시 [gold]마나[/gold]를 {Amount}장 [gold]손[/gold]에 추가합니다.",
   "FRIERENMOD-FRENZIED_FLAME.title": "미친 불",
   "FRIERENMOD-FRENZIED_FLAME.description": "전투당 한 번, 사용하면 [gold]손[/gold]의 카드를 모두 소멸시킵니다. 그만큼 [gold]마력[/gold]을 [gold]손[/gold]에 추가합니다.",
-  "FRIERENMOD-FRENZIED_FLAME.extraCardText": "전투당 한 번, 사용하면 [gold]손[/gold]의 카드를 모두 소멸시킵니다. 그만큼 [gold]마력[/gold]을 [gold]손[/gold]에 추가합니다."
+  "FRIERENMOD-FRENZIED_FLAME.extraCardText": "전투당 한 번, 사용하면 [gold]손[/gold]의 카드를 모두 소멸시킵니다. 그만큼 [gold]마력[/gold]을 [gold]손[/gold]에 추가합니다.",
+  "FRIERENMOD-ONE_MORE.title": "One More!",
+  "FRIERENMOD-ONE_MORE.description": "전투 중 처음으로 이 카드가 적을 처치하면 턴이 끝난 뒤 추가 턴을 1번 얻습니다.",
+  "FRIERENMOD-ONE_MORE.extraCardText": "전투 중 처음으로 이 카드가 적을 처치하면 턴이 끝난 뒤 추가 턴을 1번 얻습니다."
 }

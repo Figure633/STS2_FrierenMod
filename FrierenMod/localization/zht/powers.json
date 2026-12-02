@@ -134,5 +134,7 @@
   "FRIERENMOD-SEALING_ORE_POWER.description": "你無法[gold]詠唱[/gold]。",
   "FRIERENMOD-SHAPE_OF_UNN_POWER.title": "烏恩之形",
   "FRIERENMOD-SHAPE_OF_UNN_POWER.description": "詠唱後，恢復等同於烏恩之形層數的生命，然後移除此能力。",
-  "FRIERENMOD-SHAPE_OF_UNN_POWER.smartDescription": "詠唱後，恢復{Amount}點生命，然後移除此能力。"
+  "FRIERENMOD-SHAPE_OF_UNN_POWER.smartDescription": "詠唱後，恢復{Amount}點生命，然後移除此能力。",
+  "FRIERENMOD-ONE_MORE_TURN_POWER.title": "One More!",
+  "FRIERENMOD-ONE_MORE_TURN_POWER.description": "回合結束後獲得{Amount}個額外回合。"
 }
