@@ -339,7 +339,7 @@
   "FRIERENMOD-COPY_MAGIC.title": "他山之石：复制魔法",
   "FRIERENMOD-COPY_MAGIC.description": "{Context}{Effect}",
   "FRIERENMOD-ARCANE_NET.title": "天罗地网",
-  "FRIERENMOD-ARCANE_NET.description": "对所有敌人造成{Damage:diff()}点伤害。\n本场战斗每[gold]同调[/gold]过一次，此牌[gold]耗能[/gold]-1。",
+  "FRIERENMOD-ARCANE_NET.description": "对所有敌人\n造成{Damage:diff()}点伤害。\n本场战斗每[gold]同调[/gold]过一次，此牌[gold]耗能[/gold]-1。",
   "FRIERENMOD-MEMORY_TRANSFER_SPELL.title": "记忆让渡魔法",
   "FRIERENMOD-MEMORY_TRANSFER_SPELL.description": "[gold]传说魔法[/gold]。\n造成{Damage:diff()}点伤害。\n选择[gold]手牌[/gold]中的一张牌，使其在本回合[gold]耗能[/gold]减{Reduction:diff()}。",
   "FRIERENMOD-MEMORY_TRANSFER_SPELL.selectionScreenPrompt": "选择一张牌降低[gold]耗能[/gold]。",

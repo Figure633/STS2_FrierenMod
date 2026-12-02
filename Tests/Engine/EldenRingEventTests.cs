@@ -126,13 +126,13 @@ public static class EldenRingEventTests
         Check(enemy.CurrentHp == 500 && ManaCmd.Total(player) == 2, "魔力不够时不消耗、不打出");
         await ManaCmd.Generate(player, PileType.Hand, 2);
         await EndTurn();
-        Check(enemy.CurrentHp == 478 && comet.Pile?.Type == PileType.Discard &&
+        Check(enemy.CurrentHp == 475 && comet.Pile?.Type == PileType.Discard &&
             !ManaCmd.InPile(player, PileType.Discard).Any() && !ManaCmd.InPile(player, PileType.Draw).Any() &&
-            ManaCmd.InPile(player, PileType.Hand).Count() == 1, "按弃抽手顺序消耗3张，造成22伤害并进入弃牌堆");
+            ManaCmd.InPile(player, PileType.Hand).Count() == 1, "按弃抽手顺序消耗3张，造成25伤害并进入弃牌堆");
         CardCmd.Upgrade(comet);
         await ManaCmd.Generate(player, PileType.Draw, 1);
         await EndTurn();
-        Check(enemy.CurrentHp == 456 && ManaCmd.Total(player) == 0, "升级后仅消耗2张魔力，伤害保持22");
+        Check(enemy.CurrentHp == 447 && ManaCmd.Total(player) == 0, "升级后消耗2张魔力，造成28伤害");
 
         var attack = combat.CreateCard<StrikeFrieren>(player);
         CardCmd.Enchant<FrenziedFlame>(attack, 1);
