@@ -93,6 +93,6 @@
   "FRIERENMOD-ROTTING_SAGE_SKULL.description": "При получении выберите 3 карты в [gold]колоде[/gold]. Накладывает на них чары [gold]«Источник маны 3»[/gold].",
   "FRIERENMOD-ROTTING_SAGE_SKULL.flavor": "Великий демон [gold]Кваль[/gold], известный как [red]мудрец тлена[/red], изобрёл [gold]магию убийства людей (Зольтраак)[/gold]. [gold]Фрирен[/gold] запечатала его, когда путешествовала с отрядом Химмеля, а через 80 лет победила [gold]Кваля[/gold] вместе с [purple]Ферн[/purple].",
   "FRIERENMOD-UNLOCKING_GRIMOIRE.title": "Гримуар отпирания",
-  "FRIERENMOD-UNLOCKING_GRIMOIRE.description": "Изначально 1 заряд. Потратьте заряд, чтобы перейти в любую точку следующего этажа. Получайте 1 заряд за победу над элитой.",
-  "FRIERENMOD-UNLOCKING_GRIMOIRE.flavor": ""
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.description": "Один раз вы можете отклониться от текущего маршрута. За каждую победу над элитой получайте один заряд.",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.flavor": "Такой мелочью мага не остановить."
 }

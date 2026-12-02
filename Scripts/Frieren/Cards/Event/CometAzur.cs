@@ -12,11 +12,9 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace FrierenMod.Scripts.Cards;
 
-public sealed class CometAzur() : LegendaryCard(2, CardType.Attack, CardRarity.Event, TargetType.AnyEnemy)
+public sealed class CometAzur() : LegendaryCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy), IGeneratedOnlyCard
 {
     private static readonly PileType[] PaymentOrder = [PileType.Discard, PileType.Draw, PileType.Hand];
-
-    public override string CustomBannerMaterialPath => "res://materials/cards/banners/card_banner_ancient_mat.tres";
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(22, ValueProp.Move), new DynamicVar("Mana", 3)];
 

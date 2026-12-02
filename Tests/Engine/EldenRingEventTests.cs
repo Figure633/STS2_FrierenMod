@@ -58,7 +58,7 @@ public static class EldenRingEventTests
         }
         var story = await Begin();
         var preview = story.CurrentOptions[2].HoverTips.OfType<CardHoverTip>().Single().Card;
-        Check(preview is CometAzur { Rarity: CardRarity.Event } &&
+        Check(preview is CometAzur { Rarity: CardRarity.Rare } && !FrierenCardAvailability.IsRandomCandidate(preview) &&
             story.CurrentOptions.Count == 3 && story.Description!.GetFormattedText().Contains("黄金树") &&
             !story.Description.GetFormattedText().Contains("LOC_ERR") &&
             story.CurrentOptions.All(option => !option.Description.GetFormattedText().Contains("LOC_ERR")),
@@ -69,7 +69,7 @@ public static class EldenRingEventTests
         story = await Begin();
         await story.CurrentOptions[0].Chosen();
         var book = player.GetRelic<UnlockingGrimoire>()!;
-        Check(story.IsFinished && book.Counter == 1, "开锁魔法之书初始充能1次");
+        Check(story.IsFinished && book.Counter == 1, "开锁魔法书初始充能1次");
         var current = new MapPoint(1, 0);
         var map = new MockCraftedActMap(3, 3, current, new MapPoint(1, 3));
         map.Put(1, 1);

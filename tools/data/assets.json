@@ -6057,8 +6057,8 @@
     "source": "https://www.ggrecon.com/guides/elden-ring-lord-of-the-frenzied-flame-ending/",
     "source_kind": "external_reference",
     "modified": true,
-    "processing": "FromSoftware 原作癫火之王结局画面，裁为96×96附魔图标。",
-    "sha256": "6a6a51801ec9ddb3e36c5f7438d681059ec4dd777208a1169dad22a37f321aa3"
+    "processing": "FromSoftware 原作癫火之王结局画面，保留火焰主体，裁为96×96的圆形附魔图标。",
+    "sha256": "8eb82125c299d3f663d3217cd47d0069d121205dcdfee97d1ecdc1866e9f3326"
   },
   {
     "file": "FrierenMod/images/relics/UnlockingGrimoire.png",
@@ -6073,7 +6073,7 @@
     "source": "FrierenMod/images/relics/UnlockingGrimoire.png",
     "source_kind": "author_provided",
     "modified": true,
-    "processing": "沿开锁魔法之书图标的透明轮廓生成原生选中描边。",
+    "processing": "沿开锁魔法书图标的透明轮廓生成原生选中描边。",
     "sha256": "b3bcee15ff890210c8e0ac3cb7ff21271ccd9d6a39028ae3943552661c33a2eb"
   }
 ]

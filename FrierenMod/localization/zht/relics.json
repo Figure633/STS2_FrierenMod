@@ -92,7 +92,7 @@
   "FRIERENMOD-ROTTING_SAGE_SKULL.title": "腐壞賢者之顱",
   "FRIERENMOD-ROTTING_SAGE_SKULL.description": "拾取時，選擇3張[gold]牌組[/gold]中的牌，附魔：[gold]魔力源3[/gold]。",
   "FRIERENMOD-ROTTING_SAGE_SKULL.flavor": "大魔族[gold]庫瓦爾[/gold]，史稱[red]腐敗賢者[/red]，是[gold]“殺人魔法”(zoltraak)[/gold]的創造者。[gold]芙莉蓮[/gold]在勇者小隊時期將其封印，在80年後和[purple]菲倫[/purple]一起擊敗了[gold]庫瓦爾[/gold]。",
-  "FRIERENMOD-UNLOCKING_GRIMOIRE.title": "開鎖魔法之書",
-  "FRIERENMOD-UNLOCKING_GRIMOIRE.description": "獲得時充能1次。你可以消耗1次充能，無視路線前往下一層的任意地點。每贏下一場精英戰，充能1次。",
-  "FRIERENMOD-UNLOCKING_GRIMOIRE.flavor": ""
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.title": "開鎖魔法書",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.description": "你有1次機會可以無視目前的路線，每次擊敗精英敵人後充能一次。",
+  "FRIERENMOD-UNLOCKING_GRIMOIRE.flavor": "這種小伎倆可難不住魔法使"
 }

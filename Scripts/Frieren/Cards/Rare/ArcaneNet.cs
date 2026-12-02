@@ -11,7 +11,7 @@ namespace FrierenMod.Scripts.Cards;
 
 public sealed class ArcaneNet() : FrierenCard(10,CardType.Attack,CardRarity.Rare,TargetType.AllEnemies)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars=>[new DamageVar(23,ValueProp.Move)];
+    protected override IEnumerable<DynamicVar> CanonicalVars=>[new DamageVar(28,ValueProp.Move)];
     public override bool TryModifyEnergyCostInCombat(CardModel card,decimal cost,out decimal modifiedCost)
     {
         modifiedCost=cost;
@@ -21,5 +21,5 @@ public sealed class ArcaneNet() : FrierenCard(10,CardType.Attack,CardRarity.Rare
     }
     protected override async Task OnPlay(PlayerChoiceContext context,CardPlay play)=>
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCardCompatibility(this,play).TargetingAllOpponents(CombatState!).Execute(context);
-    protected override void OnUpgrade()=>DynamicVars.Damage.UpgradeValueBy(5);
+    protected override void OnUpgrade()=>EnergyCost.UpgradeBy(-2);
 }
