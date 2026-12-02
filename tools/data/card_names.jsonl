@@ -175,3 +175,4 @@
 {"model": "DragonBall5", "chinese": "龙珠其五", "english": "Dragon Ball 5", "descriptionChinese": "在尖塔中寻找其余{Remaining}颗龙珠，集齐七颗后在休息处召唤神龙！", "currentId": "FRIERENMOD-DRAGON_BALL5", "sourceFile": "Scripts/Frieren/Cards/Props/DragonBall5.cs"}
 {"model": "DragonBall6", "chinese": "龙珠其六", "english": "Dragon Ball 6", "descriptionChinese": "在尖塔中寻找其余{Remaining}颗龙珠，集齐七颗后在休息处召唤神龙！", "currentId": "FRIERENMOD-DRAGON_BALL6", "sourceFile": "Scripts/Frieren/Cards/Props/DragonBall6.cs"}
 {"model": "DragonBall7", "chinese": "龙珠其七", "english": "Dragon Ball 7", "descriptionChinese": "在尖塔中寻找其余{Remaining}颗龙珠，集齐七颗后在休息处召唤神龙！", "currentId": "FRIERENMOD-DRAGON_BALL7", "sourceFile": "Scripts/Frieren/Cards/Props/DragonBall7.cs"}
+{"model": "CometAzur", "chinese": "彗星亚兹勒", "english": "Comet Azur", "descriptionChinese": "普通：2费。传说魔法。造成25点伤害。回合结束时，若这张牌在弃牌堆，消耗3张魔力并自动打出此牌。\n升级：2费，造成28点伤害，自动打出消耗2张魔力。", "currentId": "FRIERENMOD-COMET_AZUR", "sourceFile": "Scripts/Frieren/Cards/Event/CometAzur.cs"}

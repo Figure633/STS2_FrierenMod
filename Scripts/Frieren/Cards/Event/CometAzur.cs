@@ -16,7 +16,7 @@ public sealed class CometAzur() : LegendaryCard(2, CardType.Attack, CardRarity.R
 {
     private static readonly PileType[] PaymentOrder = [PileType.Discard, PileType.Draw, PileType.Hand];
 
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(22, ValueProp.Move), new DynamicVar("Mana", 3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(25, ValueProp.Move), new DynamicVar("Mana", 3)];
 
     protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
     {
@@ -41,5 +41,9 @@ public sealed class CometAzur() : LegendaryCard(2, CardType.Attack, CardRarity.R
         await CardCmd.AutoPlay(context, this, null);
     }
 
-    protected override void OnUpgrade() => DynamicVars["Mana"].UpgradeValueBy(-1);
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars["Mana"].UpgradeValueBy(-1);
+    }
 }
