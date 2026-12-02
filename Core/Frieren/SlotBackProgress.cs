@@ -9,6 +9,8 @@ public sealed class SlotBackProgress
     public HashSet<string> RewardedRuns { get; set; } = [];
     public HashSet<string> CompletedCommissions { get; set; } = [];
 
+    public HashSet<string> SeenHimmelRelics { get; set; } = [];
+
     public bool Unlock(string id) => SlotBackCatalog.Contains(id) && Unlocked.Add(id);
 
     public bool Select(int slot, string id)
@@ -56,6 +58,7 @@ public sealed class SlotBackProgress
         state.Unlocked ??= [];
         state.RewardedRuns ??= [];
         state.CompletedCommissions ??= [];
+        state.SeenHimmelRelics ??= [];
         state.Unlocked.RemoveWhere(id => !SlotBackCatalog.Contains(id));
         state.Unlocked.UnionWith(["0001", "0002", "0003"]);
         if (state.Selected is not { Length: 3 }) state.Selected = ["0001", "0002", "0003"];

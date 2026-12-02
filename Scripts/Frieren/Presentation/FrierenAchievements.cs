@@ -36,7 +36,7 @@ public static class FrierenAchievements
         if (!Applies(player) || player.PlayerCombatState == null) return;
         if (player.Creature.Block >= 100) Unlock(player, "5002");
         if (player.Creature.Powers.Count(p => p.Type == PowerType.Buff) >= 5) Unlock(player, "5003");
-        if (player.GetRelic<HimmelGravestone>() != null && player.GetRelic<StatueOfHimmel>() != null && player.GetRelic<MirroredLotusRing>() != null) Unlock(player, "5004");
+        foreach (var relic in player.Relics) HimmelRelicSightings.Record(relic, player);
         if (player.PlayerCombatState.DiscardPile.Cards.OfType<Laziness>().Count() >= 4) Unlock(player, "5005");
         if (player.PlayerCombatState.DrawPile.Cards.OfType<Dazed>().Count() >= 8) Unlock(player, "5006");
         if (player.Creature.GetPowerAmount<StrengthPower>() >= 30) Unlock(player, "5015");
