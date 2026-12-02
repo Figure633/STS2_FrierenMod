@@ -1,6 +1,8 @@
 # FrierenMod STS2
 
-《杀戮尖塔2》的芙莉莲模组，移植自[一代模组](https://steamcommunity.com/sharedfiles/filedetails/?id=3164722329)。当前为游戏 **beta v0.114.0** 的适配分支，模组版本 **0.13.23**。正式版请使用 main 分支。
+《杀戮尖塔2》的芙莉莲模组，移植自[一代模组](https://steamcommunity.com/sharedfiles/filedetails/?id=3164722329)。当前为游戏 **beta v0.114.0** 的适配分支，模组版本 **0.13.24**。正式版请使用 main 分支。
+
+0.13.24 调整 mua! 成就：使用芙莉莲在冒险中见过三件指定遗物即可跨局解锁。
 
 0.13.23 适配 beta v0.114.0 的卡牌升级接口，更新构建与安装基线。切换 Steam 分支后使用对应工作目录的安装脚本。
 
@@ -79,7 +81,7 @@
 
 ## 安装
 
-依赖 **BaseLib 3.4.8**；使用3.4.8时保留其随附的兼容助手。完整更新 `FrierenMod.dll`、`FrierenMod.pck` 和 `FrierenMod.json`，放入游戏的 `mods/FrierenMod/`，重启游戏并启用模组。
+依赖 **BaseLib 3.4.8 或 3.4.9**，请保留随附的兼容助手。完整更新 `FrierenMod.dll`、`FrierenMod.pck` 和 `FrierenMod.json`，放入游戏的 `mods/FrierenMod/`，重启游戏并启用模组。
 
 ## 构建
 

@@ -29,7 +29,7 @@ actual = {
     "4014": "执行 SerieGrimoireAction 创建自定义传说魔法。", "4015": "芙莉莲打出的牌同时具有 LIMIT_OVER_SYNCHRO 与 ACCEL_SYNCHRO 标签。",
     "5001": "芙莉莲回合开始时，三堆魔力总数 >= 100。", "5002": "芙莉莲回合开始时，当前格挡恰好等于999。",
     "5003": "芙莉莲回合开始时，正面能力类型数 >= 5；排除 GetPlayerBlockPower。",
-    "5004": "芙莉莲回合开始时，同时持有 HimmelGravestone、StatueOfHimmel、MirroredLotusRing。",
+    "5004": "使用芙莉莲在冒险中见过辛美尔雕像、辛美尔之墓和镜莲花戒指，跨局累计。",
     "5005": "芙莉莲回合开始时，弃牌堆 Laziness 张数 >= 4。", "5006": "芙莉莲回合开始时，抽牌堆 Dazed 张数 >= 8。",
     "5007": "芙莉莲回合开始时，BaseMod.MAX_HAND_SIZE 恰好等于0。",
     "5008": "芙莉莲触发原版 onFinalBossVictoryLogic 钩子时，主牌组张数 >= 40。",

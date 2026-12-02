@@ -4,6 +4,7 @@ using FrierenMod.Scripts.Characters;
 using FrierenMod.Scripts.Events;
 using FrierenMod.Scripts.Mechanics;
 using FrierenMod.Scripts.Presentation;
+using FrierenMod.Scripts.Relics;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
@@ -36,6 +37,28 @@ public static class SlotBackUnlockTests
         SlotBackStore.Read();
         void Reset(){AccessTools.Field(typeof(SlotBackStore),"_progress").SetValue(null,new SlotBackProgress());SaveManager.Instance.Progress=ProgressState.CreateDefault();}
         bool Has(string id)=>SlotBackStore.Read().Unlocked.Contains(id);
+        Reset();
+        SaveManager.Instance.MarkRelicAsSeen(ModelDb.Relic<StatueOfHimmel>());
+        var statue = ModelDb.Relic<StatueOfHimmel>().ToMutable();
+        var ring = ModelDb.Relic<MirroredLotusRing>().ToMutable();
+        var grave = ModelDb.Relic<HimmelGravestone>().ToMutable();
+        void Show(RelicModel relic, Player viewer)
+        {
+            var reward = new MegaCrit.Sts2.Core.Rewards.RelicReward(relic, viewer);
+            reward.Populate();
+            reward.MarkContentAsSeen();
+        }
+        Show(grave, other);
+        Check(SlotBackStore.Read().SeenHimmelRelics.Count == 0, "图鉴自动登记与队友的奖励不计入见闻");
+        Show(statue, p);
+        Show(statue, p);
+        Show(ring, p);
+        Check(!Has("5004") && SlotBackStore.Read().SeenHimmelRelics.Count == 2, "看过两个不同奖励，不拾取也记录，重复不累加");
+        var previous = SlotBackStore.Read().ToJson();
+        Reset();
+        AccessTools.Field(typeof(SlotBackStore), "_progress").SetValue(null, SlotBackProgress.FromJson(previous));
+        Show(grave, p);
+        Check(Has("5004") && !p.Relics.Any(r => r is StatueOfHimmel or MirroredLotusRing or HimmelGravestone), "跨局看见最后一件即可解锁");
         Reset();DragonBallStore.Write(p,new DragonBallState{WishUsed=true,Wish="ENERGY"});NewSlotBackAchievements.DragonWishCompleted(p);
         Check(!Has("8024"),"仅消耗龙珠、尚未完成愿望不解锁神龙卡背");
         foreach(var wish in new[]{"LIFE","ENERGY","JOY"}) {

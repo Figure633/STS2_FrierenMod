@@ -60,6 +60,14 @@ public static class SlotBackStore
         foreach (var id in added) Unlocked?.Invoke(id);
     }
 
+    public static void RecordHimmelRelic(string id)
+    {
+        var progress = Read();
+        if (progress.Unlocked.Contains("5004") || !progress.SeenHimmelRelics.Add(id)) return;
+        if (progress.SeenHimmelRelics.Count == 3) Unlock("5004");
+        else Save();
+    }
+
     public static int RecordCommissions(IEnumerable<string> keys)
     {
         var progress=Read();
