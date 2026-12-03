@@ -525,6 +525,10 @@ public partial class Runner : Node
                     await CardUiAudit.Run(this, textPlayer, [mode.Language], checkTitles: mode.Language != "eng"));
                 await Finish(); return;
             }
+            if (OS.GetCmdlineUserArgs().Contains("--gambler-coin-only")) {
+                GD.Print("GAMBLER_COIN_OK: " + await OpeningEventTests.RunGamblerCoin());
+                await Finish(); return;
+            }
             if (OS.GetCmdlineUserArgs().Contains("--opening-event-only")) {
                 GD.Print("OPENING_EVENT_OK: " + await OpeningEventTests.Run(this));
                 await Finish(); return;
