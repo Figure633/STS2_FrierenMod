@@ -35,6 +35,53 @@ using MegaCrit.Sts2.Core.Unlocks;
 
 public static class OpeningEventTests
 {
+    public static async Task<int> RunGamblerCoin()
+    {
+        SaveManager.Instance.InitPrefsDataForTest();
+        var frieren = Player.CreateForNewRun<Frieren>(UnlockState.all, 1);
+        var ironclad = Player.CreateForNewRun<Ironclad>(UnlockState.all, 2);
+        var run = RunState.CreateForTest([frieren, ironclad], seed: "GAMBLER-COIN-NEOW");
+        var manager = RunManager.Instance;
+        manager.SetUpTest(run, new NetSingleplayerGameService());
+        LocalContext.NetId = frieren.NetId;
+
+        int checks = 0;
+        void Check(bool ok, string label)
+        {
+            if (!ok) throw new Exception(label);
+            checks++;
+            GD.Print("PASS 赌徒金币：" + label);
+        }
+
+        try
+        {
+            var neow = ModelDb.Event<Neow>();
+            Check(neow.AllPossibleOptions.Count(option => option.Relic is GamblerCoin) == 1,
+                "完整涅奥候选保留赌徒金币与图鉴入口");
+
+            var getValidRelics = AccessTools.Method(typeof(MegaCrit.Sts2.Core.Models.Relics.NeowsBones), "GetValidRelics");
+            var positiveOptions = AccessTools.Property(typeof(Neow), "PositiveOptions");
+            foreach (var player in run.Players)
+            {
+                bool isFrieren = player.Character is Frieren;
+                var bonesPool = (IEnumerable<RelicModel>)getValidRelics.Invoke(null, [player])!;
+                Check(bonesPool.Any(relic => relic is GamblerCoin) == isFrieren,
+                    $"{player.Character.Id.Entry} 的原生骨骰候选是否包含赌徒金币：{isFrieren}");
+
+                var ownedEvent = (Neow)neow.ToMutable();
+                await CombatTestState.BeginEvent(ownedEvent, player);
+                var options = (IEnumerable<MegaCrit.Sts2.Core.Events.EventOption>)positiveOptions.GetValue(ownedEvent)!;
+                Check(options.Any(option => option.Relic is GamblerCoin) == isFrieren,
+                    $"{player.Character.Id.Entry} 的开局候选是否包含赌徒金币：{isFrieren}");
+            }
+        }
+        finally
+        {
+            manager.CleanUp();
+        }
+        return checks;
+    }
+
     public static async Task<int> RunFreshRooms()
     {
         int checks = 0;
