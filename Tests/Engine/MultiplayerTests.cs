@@ -2,6 +2,7 @@ using System.Text.Json;
 using FrierenMod.Core;
 using FrierenMod.Scripts.Cards;
 using FrierenMod.Scripts.Characters;
+using FrierenMod.Scripts.Events;
 using FrierenMod.Scripts.Mechanics;
 using FrierenMod.Scripts.RestSite;
 using FrierenMod.Scripts.Powers;
@@ -14,9 +15,11 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Multiplayer;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.GameActions;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Map;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Models.Monsters;
@@ -252,7 +255,7 @@ public static class MultiplayerTests
             var rooms=(RoomSet)AccessTools.Field(typeof(ActModel),"_rooms").GetValue(run.Acts[2])!;rooms.Ancient=ModelDb.AncientEvent<MegaCrit.Sts2.Core.Models.Events.Tanx>();
             await Barrier("serie-repeat-start");await FrierenMod.Scripts.Ancients.SerieFirstVisit.Ensure(run,2);await Barrier("serie-repeat-done");
             Check(rooms.Ancient is MegaCrit.Sts2.Core.Models.Events.Tanx&&FrierenMod.Scripts.Ancients.SerieFirstVisit.Decision.Get(p1)==1,"房主已访问时客户端首次记录不强制改图");
-            checks+=await DragonBallTests.RunParty(root,run,host,Barrier,Wait);
+            checks+=await RunDragonParty(root,run,host,Barrier,Wait);
             File.WriteAllText(Path.Combine(dir,role+"-result.json"),JsonSerializer.Serialize(new{checks,dragon=true}));
             await Barrier("finished");timer.Stop();RunManager.Instance.CleanUp();timer.QueueFree();return checks;
         }
@@ -602,18 +605,18 @@ public static class MultiplayerTests
         var army=ModelDb.Event<FrierenMod.Scripts.Events.DemonArmyAttack>();
         Check(army.IsAllowed(run)==!mixed,"魔王军事件只对全芙莉莲第三幕开放");
         if(!mixed){
-            harmony.Patch(AccessTools.Method(typeof(RunManager),nameof(RunManager.EnterRoomWithoutExitingCurrentRoom)),prefix:new HarmonyMethod(typeof(DemonArmyAttackTests),nameof(DemonArmyAttackTests.CaptureEnterRoom)));
+            harmony.Patch(AccessTools.Method(typeof(RunManager),nameof(RunManager.EnterRoomWithoutExitingCurrentRoom)),prefix:new HarmonyMethod(typeof(MultiplayerTests),nameof(CaptureEnterRoom)));
             for(int branch=0;branch<3;branch++){
                 run.PushRoom(new EventRoom(army));
                 var events=RunManager.Instance.EventSynchronizer;events.BeginEvent(army);
                 await Wait(()=>events.Events.Count==2&&events.Events.All(e=>e.CurrentOptions.Count==3),"魔王军共享事件开始");
                 var local=(FrierenMod.Scripts.Events.DemonArmyAttack)events.GetLocalEvent();
                 Check(events.IsShared&&events.Events.Cast<FrierenMod.Scripts.Events.DemonArmyAttack>().All(e=>e.SelectedBoss.Id==local.SelectedBoss.Id),"各玩家显示相同随机Boss："+branch);
-                DemonArmyAttackTests.CapturedRoom=null;await Barrier("army-vote-ready-"+branch);
+                CapturedRoom=null;await Barrier("army-vote-ready-"+branch);
                 events.ChooseLocalOption(branch);
-                await Wait(()=>DemonArmyAttackTests.CapturedRoom!=null,"ENet共享投票进入事件战斗");
+                await Wait(()=>CapturedRoom!=null,"ENet共享投票进入事件战斗");
                 await events.AwaitPendingOptionTasks();
-                var selectedRoom=DemonArmyAttackTests.CapturedRoom!;
+                var selectedRoom=CapturedRoom!;
                 Check(selectedRoom.ParentEventId==army.Id&&selectedRoom.RoomType!=RoomType.Boss,"共享战斗保留父事件且不触发终局："+branch);
                 string detail=JsonSerializer.Serialize(new{boss=local.SelectedBoss.Id.ToString(),actual=selectedRoom.Encounter.Id.ToString(),type=selectedRoom.RoomType.ToString(),reward=DemonArmyAttackCombat.Rewards(me,selectedRoom).Select(r=>r.GetType().Name).ToArray()});
                 string key="army-selected-"+branch;Publish(key+"-"+role+".json",detail);await Barrier(key);
@@ -625,5 +628,54 @@ public static class MultiplayerTests
         await Barrier("finished");
         newTimer.Stop();harmony.UnpatchAll(harmony.Id);foreach(var screen in Screens)screen.Free();Overlay.Free();
         RunManager.Instance.CleanUp();newTimer.QueueFree();return checks;
+    }
+
+    private static CombatRoom? CapturedRoom;
+    private static bool CaptureEnterRoom(AbstractRoom room, ref Task __result)
+    { CapturedRoom=(CombatRoom)room;__result=Task.CompletedTask;return false; }
+
+    private sealed class DelayedHeal(Player player) : RestSiteOption(player)
+    {
+        public static TaskCompletionSource Gate = new();
+        public static bool Started;
+        public override string OptionId=>"FRIEREN_TEST_DELAYED_HEAL";
+        public override async Task<bool> OnSelect(){Started=true;await Gate.Task;return await new HealRestSiteOption(Owner).OnSelect();}
+    }
+
+    private static async Task<int> RunDragonParty(Node root,RunState run,bool host,Func<string,Task> barrier,Func<Func<bool>,string,Task> wait)
+    {
+        SaveManager.Instance.InitProfileId(1);SaveManager.Instance.InitPrefsDataForTest();
+        int checks=0;void Check(bool ok,string text){if(!ok)throw new Exception(text);GD.Print("PASS 神龙联机："+text);checks++;}
+        var manager=RunManager.Instance;var collector=run.Players[0];var ally=run.Players[1];
+        manager.CombatStateSynchronizer.IsDisabled=false;
+        foreach(var player in run.Players) MagicDeckStore.Write(player,MagicDeckState.FromJson(JsonSerializer.Serialize(new MagicDeckSave(3,MagicDeckState.CreatePrototypeLoadout().Items.ToArray(),true,3,StartingPropsGranted:true))));
+        for(int i=0;i<7;i++)DragonBallStore.GrantNext(collector,i==0);
+        await RelicCmd.Obtain<MegaCrit.Sts2.Core.Models.Relics.TheCourier>(collector);
+        int gold=collector.Gold;int allyGold=ally.Gold;ally.Creature.SetCurrentHpInternal(1);
+        run.AppendToMapPointHistory(MapPointType.RestSite,RoomType.RestSite,null);await manager.EnterRoom(new RestSiteRoom());
+        var sync=manager.RestSiteSynchronizer;var before=sync.GetOptionsForPlayer(collector).Where(o=>o is not SummonDragonOption).Select(o=>o.OptionId).ToArray();
+        DelayedHeal.Gate=new();DelayedHeal.Started=false;
+        ((List<RestSiteOption>)sync.GetOptionsForPlayer(ally)).Add(new DelayedHeal(ally));
+        await barrier("dragon-camp-ready");
+        Task<bool>? heal=null;if(!host)heal=sync.ChooseLocalOption(sync.GetLocalOptions().Count-1);
+        await wait(()=>DelayedHeal.Started,"等待队友已开始的营地操作");
+        if(host) await sync.ChooseLocalOption(sync.GetLocalOptions().ToList().FindIndex(o=>o is SummonDragonOption));
+        await wait(()=>DragonBallStore.Read(collector).Summoning,"接收原生召唤选项");await barrier("dragon-requested");
+        Check(run.CurrentRoom is RestSiteRoom&&DragonSummoning.IsTransitioning,"队友操作未结束时保留营地，等待完成后再切换");
+        DelayedHeal.Gate.SetResult();if(heal!=null)await heal;
+        await wait(()=>run.CurrentRoom is EventRoom{CanonicalEvent:SummonDragon}&&!DragonSummoning.IsTransitioning,"全队进入正式神龙事件");
+        Check(manager.EventSynchronizer.GetEventForPlayer(collector).CurrentOptions.Count==3&&manager.EventSynchronizer.GetEventForPlayer(ally).CurrentOptions.Single().IsLocked,"只有集齐者许愿，队友等待");
+        Check(DragonBallStore.Held(collector)==7&&ally.Creature.CurrentHp>1,"进入前等待的队友休息真实结算，龙珠未提前消耗");
+        await barrier("dragon-wish-ready");
+        if(host)manager.EventSynchronizer.ChooseLocalOption(2);
+        await wait(()=>run.CurrentRoom is RestSiteRoom&&!DragonSummoning.IsTransitioning,"全队返回营地");
+        Check(collector.Gold==gold+9999&&collector.Relics.OfType<MegaCrit.Sts2.Core.Models.Relics.TheCourier>().Count()==2&&ally.Gold==allyGold,"快乐无穷仅给集齐者，已有送货员仍再获得一件");
+        Check(DragonBallStore.Read(collector).WishUsed&&DragonBallStore.Held(collector)==0&&DragonBallStore.Held(ally)==0,"双端消耗全部龙珠并保存每局一次");
+        Check(sync.GetOptionsForPlayer(collector).Select(o=>o.OptionId).SequenceEqual(before)&&sync.GetOptionsForPlayer(ally).Count==0,"集齐者保留行动，队友已用掉的休息不被重置");
+        string dir=System.Environment.GetEnvironmentVariable("FRIEREN_MP_TEST_DIR")!;string role=host?"host":"client",peer=host?"client":"host";
+        string snapshot=JsonSerializer.Serialize(run.Players.Select(p=>new{p.NetId,p.Gold,p.MaxEnergy,hp=p.Creature.CurrentHp,deck=MagicDeckStore.Read(p).ToJson(),dragon=DragonBallStore.Data.Get(p),relics=p.Relics.Select(r=>r.Id.ToString()).ToArray()}));
+        File.WriteAllText(Path.Combine(dir,"dragon-"+role+".json"),snapshot);await barrier("dragon-final");
+        Check(snapshot==File.ReadAllText(Path.Combine(dir,"dragon-"+peer+".json")),"真实ENet两端所有玩家数据完全一致");
+        return checks;
     }
 }

@@ -1,8 +1,8 @@
 {
   "id": "FrierenMod",
-  "name": "Frieren Mod — Playtest",
-  "author": "Arkalin & Figure",
-  "description": "芙莉莲移植测试版：营地逛魔具店、八种魔具与因子互动、咏唱、一代美术和音乐。",
+  "name": "葬送的芙莉莲Frieren",
+  "author": "Figure & Arkalin",
+  "description": "塔2芙莉莲模组，正式版分支，仍在测试中。",
   "version": "0.14.1",
   "min_game_version": "0.107.1",
   "has_pck": true,
