@@ -11,6 +11,7 @@ using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.ValueProps;
+using System.Reflection;
 
 namespace FrierenMod.Scripts.Powers;
 
@@ -21,11 +22,27 @@ public sealed class AuraElegancePower : FrierenPower
     public int StoredMana => Math.Max(0, Amount - 1);
     public override int DisplayAmount => StoredMana;
     public override LocString Description { get { var text = base.Description; text.Add("Mana", StoredMana); return text; } }
-    public override decimal ModifyHpLostAfterOstyLate(Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    private decimal AbsorbDamage(Creature target, decimal amount, bool isPreview)
     {
         if (target != Owner) return amount;
-        _absorbed = Math.Min(StoredMana, Math.Max(0, (int)amount));
-        return amount - _absorbed;
+        int absorbed = Math.Min(StoredMana, Math.Max(0, (int)amount));
+        if (!isPreview) _absorbed = absorbed;
+        return amount - absorbed;
+    }
+
+    // v0.115.0 增加了 DamagePreviewTiming。沿用原生 late 阶段和结算回调。
+    [HarmonyPatch]
+    private static class AbsorbedHpLoss
+    {
+        private static MethodBase TargetMethod() => AccessTools.DeclaredMethod(typeof(AbstractModel), "ModifyHpLostAfterOstyLate");
+
+        private static void Postfix(AbstractModel __instance, Creature target, object[] __args, ref decimal __result)
+        {
+            if (__instance is not AuraElegancePower power) return;
+            // 新签名的 None 为 0，分别对照即时和中毒预览。
+            bool isPreview = __args.Length == 6 && Convert.ToInt32(__args[5]) != 0;
+            __result = power.AbsorbDamage(target, __result, isPreview);
+        }
     }
     // 只在原生伤害结算确认调用时支付；伤害预览不扣魔力。每段攻击单独结算。
     public override async Task AfterModifyingHpLostAfterOsty()

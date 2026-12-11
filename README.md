@@ -1,6 +1,8 @@
 # FrierenMod STS2
 
-《杀戮尖塔2》的芙莉莲模组，移植自[一代模组](https://steamcommunity.com/sharedfiles/filedetails/?id=3164722329)。当前为游戏 **beta v0.114.0** 的适配分支，模组版本 **0.14.1**。正式版请使用 main 分支。
+《杀戮尖塔2》的芙莉莲模组，移植自[一代模组](https://steamcommunity.com/sharedfiles/filedetails/?id=3164722329)。当前为游戏 **beta v0.115.0** 的适配分支，模组版本 **0.14.2**。正式版请使用 main 分支。
+
+0.14.2 适配 v0.115.0 的卡背战绩读取与阿乌拉的魔力抵伤结算。
 
 0.14.1 修复其他角色可通过涅奥骨骰获得赌徒金币的问题。
 

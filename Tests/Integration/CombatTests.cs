@@ -111,7 +111,7 @@ static class CombatTests
             ["Hypnosis"] = (typeof(WeakPower), 1, true), ["NatureBeauty"] = (typeof(EnergyNextTurnPower), 1, false),
             ["PinchAndScrape"] = (typeof(SynchroWithoutManaPower), 2, false), ["SpellBoost"] = (typeof(PhantasmalPower), 1, false),
             ["GreatMageComposure"] = (typeof(ChantWithoutManaTimesPower), 1, false), ["ImpeccableIntangible"] = (typeof(IntangiblePower), 1, false),
-            ["Transcendence"] = (typeof(MantraPower), 1, false), ["GrossedOutLook"] = (typeof(StrengthPower), -3, true)
+            ["Transcendence"] = (typeof(MantraPower), 1, false), ["GrossedOutLook"] = (typeof(StrengthPower), -2, true)
         };
         foreach (var factor in SpellCatalog.All.Where(f => f.Id != "BluePrint" && !f.Puzzle))
         {
@@ -187,11 +187,12 @@ static class CombatTests
         Pass("原生出牌链：咏唱、弃牌回手、减费、每回合首次加成");
 
         await Reset(); CompleteDeck("BuildUpBody", "HighSpeedMovement", "AdvancedDefensiveMagic");
-        Check(!combat.CreateCard<PreciseChant>(player).CanPlay() && !combat.CreateCard<FinalChant>(player).CanPlay(), "无有效因子时仍消耗能量空打");
+        Check(combat.CreateCard<PreciseChant>(player).CanPlay(), "精准咏唱不能在没有魔力时先生成魔力");
+        Check(!combat.CreateCard<FinalChant>(player).CanPlay(), "终极咏唱在无可用槽位时仍能空打");
         await ManaCmd.Generate(player, PileType.Hand, 3);
         selector.PrepareToSelect(new[] { 1 }); await Play(combat.CreateCard<LureTheEnemyInDeep>(player));
         Check(player.PlayerCombatState!.Hand.Cards.Any(c => c is LureTheEnemyInDeep), "手牌槽咏唱未回手");
-        Pass("无可用槽位阻止空打；诱敌深入使用手牌槽后回手");
+        Pass("精准咏唱可先生成魔力，终极咏唱无槽位时阻止空打，诱敌深入在手牌槽回手");
 
         await Reset(); CompleteDeck("BuildUpBody");
         var seal = combat.CreateCard<HellFireSummoning>(player); await CardPileCmd.Add(seal, PileType.Draw);
@@ -235,7 +236,7 @@ static class CombatTests
                 {
                     LocManager.Instance.SetLanguage(language);
                     string text = System.Text.RegularExpressions.Regex.Replace(tale.GetDescriptionForPile(PileType.Hand), @"\[[^\]]+\]", "");
-                    Check(text.Contains(language == "zhs" ? $"造成 {expected} 点伤害" : $"Deal {expected} damage"), "童话卡面未显示实际伤害：" + text);
+                    Check(text.Contains(language == "zhs" ? $"（造成{expected}点伤害）" : $"({expected} damage.)"), "童话卡面未显示实际伤害：" + text);
                 }
             }
 
@@ -243,6 +244,8 @@ static class CombatTests
             await CardPileCmd.Add(tale, PileType.Hand);
             Preview(tale, 6);
             AddLegend<FairyTaleEnd>();
+            Preview(tale, 6);
+            AddLegend<OilSpell>();
             Preview(tale, 12);
             var mold = AddLegend<MoldSpell>();
             var duplicate = AddLegend<MoldSpell>(); duplicate.UpgradeInternal();

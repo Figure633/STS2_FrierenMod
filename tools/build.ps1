@@ -64,8 +64,8 @@ if ($ReferenceDirectory) {
 $referenceArgs = @("-p:Sts2DataDir=$dataDir", "-p:BaseLibDir=$baseLibDir")
 $releaseInfo = Get-Content -Raw -LiteralPath $releaseInfoPath | ConvertFrom-Json
 $baseManifest = Get-Content -Raw -LiteralPath "$baseLibDir/BaseLib.json" | ConvertFrom-Json
-if ($releaseInfo.version -notin @("v0.113.0", "v0.113.1", "v0.114.0") -or $baseManifest.version -notin @("v3.4.8", "v3.4.9")) {
-    throw "验证基线为 StS2 beta v0.113.0 / v0.113.1 / v0.114.0 + BaseLib v3.4.8 / v3.4.9；其他版本需重新核查兼容性。"
+if ($releaseInfo.version -notin @("v0.113.0", "v0.113.1", "v0.114.0", "v0.115.0") -or $baseManifest.version -notin @("v3.4.8", "v3.4.9")) {
+    throw "验证基线为 StS2 beta v0.113.0 / v0.113.1 / v0.114.0 / v0.115.0 + BaseLib v3.4.8 / v3.4.9；其他版本需重新核查兼容性。"
 }
 if (!(Test-Path -LiteralPath (Join-Path $baseLibDir 'BaseLibCompatibilityHelper.dll'))) {
     throw 'BaseLib 缺少随附的兼容助手，请更新完整的 BaseLib。'

@@ -16,6 +16,7 @@ using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Managers;
+using System.Reflection;
 
 namespace FrierenMod.Scripts.Presentation;
 
@@ -24,6 +25,31 @@ public static class NewSlotBackAchievements
 {
     private static readonly SavedSpireField<Player,string> HealBattle=new(()=>"","FrierenAchievementHealBattle");
     private static readonly SavedSpireField<Player,int> Healed=new(()=>0,"FrierenAchievementHealed");
+    private static readonly PropertyInfo[] StatGroups = new[]
+    {
+        "StandardStats", "StandardStatsMultiplayer", "BlitzStats", "BlitzStatsMultiplayer",
+        "DreadStats", "DreadStatsMultiplayer"
+    }.Select(name => AccessTools.Property(typeof(CharacterStats), name)).OfType<PropertyInfo>().ToArray();
+    private static readonly Type StatType = StatGroups.FirstOrDefault()?.PropertyType ?? typeof(CharacterStats);
+    private static readonly PropertyInfo TotalWins = AccessTools.Property(StatType, "TotalWins");
+    private static readonly PropertyInfo TotalLosses = AccessTools.Property(StatType, "TotalLosses");
+    private static readonly PropertyInfo FastestWinTime = AccessTools.Property(StatType, "FastestWinTime");
+
+    private static (long Wins, long Losses, long Fastest) ReadRunTotals(CharacterStats stats)
+    {
+        // 旧版将各模式合并计数。新版按模式和联机拆分，合计后沿用原卡背条件。
+        IEnumerable<object?> groups = StatGroups.Length == 0 ? [stats] : StatGroups.Select(group => group.GetValue(stats));
+        long wins = 0, losses = 0, fastest = -1;
+        foreach (var group in groups)
+        {
+            if (group == null) continue;
+            wins += (int)TotalWins.GetValue(group)!;
+            losses += (int)TotalLosses.GetValue(group)!;
+            long time = (long)FastestWinTime.GetValue(group)!;
+            if (time >= 0 && (fastest < 0 || time < fastest)) fastest = time;
+        }
+        return (wins, losses, fastest);
+    }
 
     public static void ReconcileProfile()
     {
@@ -31,10 +57,11 @@ public static class NewSlotBackAchievements
         var progress=SaveManager.Instance.Progress;
         var character=ModelDb.Character<Frieren>().Id;
         if(progress.CharacterStats.TryGetValue(character,out var stats)) {
-            if(stats.TotalWins+stats.TotalLosses>=2)SlotBackStore.Unlock("8001");
-            if(stats.TotalWins>=5)SlotBackStore.Unlock("8004");
-            if(stats.TotalWins>=10)SlotBackStore.Unlock("8012");
-            if(stats.FastestWinTime is >=0 and <=1800)SlotBackStore.Unlock("8010");
+            var (wins, losses, fastest) = ReadRunTotals(stats);
+            if(wins+losses>=2)SlotBackStore.Unlock("8001");
+            if(wins>=5)SlotBackStore.Unlock("8004");
+            if(wins>=10)SlotBackStore.Unlock("8012");
+            if(fastest is >=0 and <=1800)SlotBackStore.Unlock("8010");
         }
         var seen=progress.DiscoveredCards;
         bool Obtained(CardModel card)=>progress.CardStats.TryGetValue(card.Id,out var cardStats) &&

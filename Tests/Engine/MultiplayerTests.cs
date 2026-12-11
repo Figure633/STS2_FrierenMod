@@ -608,7 +608,7 @@ public static class MultiplayerTests
             for(int branch=0;branch<3;branch++){
                 run.PushRoom(new EventRoom(army));
                 var events=RunManager.Instance.EventSynchronizer;events.BeginEvent(army);
-                await Wait(()=>events.Events.Count==2&&events.Events.All(e=>e.CurrentOptions.Count==3),"魔王军共享事件开始");
+                await Wait(()=>events.Events.Count()==2&&events.Events.All(e=>e.CurrentOptions.Count==3),"魔王军共享事件开始");
                 var local=(FrierenMod.Scripts.Events.DemonArmyAttack)events.GetLocalEvent();
                 Check(events.IsShared&&events.Events.Cast<FrierenMod.Scripts.Events.DemonArmyAttack>().All(e=>e.SelectedBoss.Id==local.SelectedBoss.Id),"各玩家显示相同随机Boss："+branch);
                 CapturedRoom=null;await Barrier("army-vote-ready-"+branch);
