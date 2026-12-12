@@ -32,6 +32,7 @@
   "FRIERENMOD-AURA.moves.SUMMON.title": "Подчинение солдат",
   "FRIERENMOD-AURA.moves.BARRAGE.title": "Серия ударов",
   "FRIERENMOD-AURA.moves.MEDITATE.title": "Медитация",
+  "FRIERENMOD-AURA_SOLDIER.strikeDebuff": "Накладывает 1 ед. [gold]{Power}[/gold].",
   "FRIERENMOD-AURA_SOLDIER.moves.STRIKE.title": "Рубящий удар",
   "FRIERENMOD-AURA_SOLDIER.moves.GUARD.title": "Охрана"
 }

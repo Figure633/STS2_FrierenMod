@@ -10,9 +10,9 @@ using HarmonyLib;
 
 public partial class Runner : Node
 {
-    private static readonly MegaCrit.Sts2.Core.Nodes.CommonUi.NHotkeyManager TestHotkeys = new();
+    private static MegaCrit.Sts2.Core.Nodes.CommonUi.NHotkeyManager? _testHotkeys;
     private static bool GetTestHotkeys(ref MegaCrit.Sts2.Core.Nodes.CommonUi.NHotkeyManager __result)
-    { __result = TestHotkeys; return false; }
+    { __result = _testHotkeys ??= new(); return false; }
 
     private static bool SkipGlobalHoverWindow() => false;
     private static bool ReleasePaths(ref string[] __result)
@@ -49,7 +49,7 @@ public partial class Runner : Node
             }
         }
         pools.Clear();
-        TestHotkeys.Free();
+        _testHotkeys?.Free();
         for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         GC.Collect();
         GC.WaitForPendingFinalizers();
@@ -95,6 +95,11 @@ public partial class Runner : Node
             SaveManager.Instance.InitSettingsData();
             SaveManager.Instance.SettingsSave.Language = "eng";
             LocManager.Initialize();
+            if (OS.GetCmdlineUserArgs().Contains("--aura-boss-only"))
+            {
+                GD.Print("AURA_BOSS_OK: " + await AuraTests.Run());
+                await Finish(); return;
+            }
             if (OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--save-cache-")))
             {
                 GD.Print("SAVE_METADATA_OK: " + await SaveMetadataTests.Run(!OS.GetCmdlineUserArgs().Contains("--save-cache-normal-only"), androidSaveTest));

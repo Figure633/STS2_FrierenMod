@@ -32,6 +32,7 @@
   "FRIERENMOD-AURA.moves.SUMMON.title": "兵士を操る",
   "FRIERENMOD-AURA.moves.BARRAGE.title": "連撃魔法",
   "FRIERENMOD-AURA.moves.MEDITATE.title": "瞑想",
+  "FRIERENMOD-AURA_SOLDIER.strikeDebuff": "[gold]{Power}[/gold]を1付与する。",
   "FRIERENMOD-AURA_SOLDIER.moves.STRIKE.title": "斬撃",
   "FRIERENMOD-AURA_SOLDIER.moves.GUARD.title": "護衛"
 }
