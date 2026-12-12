@@ -10,7 +10,12 @@ namespace FrierenMod.Scripts.Encounters;
 [HarmonyPatch(typeof(ActModel), nameof(ActModel.AllBossEncounters), MethodType.Getter)]
 public static class FrierenEncounterEligibility
 {
-    public static bool IsFrierenRun(IRunState? run) => run is { Players.Count: > 0 } && run.Players.All(p => p.Character is Frieren);
+    public static bool IsFrierenRun(IRunState? run)
+    {
+        if (run is not { Players.Count: > 0 }) return false;
+        int count = run.Players.Count(p => p.Character is Frieren);
+        return count > 0 && (count == run.Players.Count || FrierenRunRules.AllowMixed(run));
+    }
     private static void Postfix(ref IEnumerable<EncounterModel> __result) {
         if (!IsFrierenRun(RunManager.Instance.DebugOnlyGetState()))
             __result = __result.Where(e => e is not SpiegelFrierenEncounter and not AuraEncounter);

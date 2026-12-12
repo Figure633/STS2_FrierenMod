@@ -232,7 +232,11 @@ public static class MultiplayerTests
         var run=RunState.CreateForTest([p1,p2],seed:"FRIEREN_MULTIPLAYER");
         INetGameService service;
         var timer=new Godot.Timer{WaitTime=0.01,Autostart=true};
-        if(host) {
+        if (OS.GetCmdlineUserArgs().Contains("--mp-test-transport")) {
+            service = await new LobbyTestTransport(dir, host).Connect(timer);
+            root.AddChild(timer);
+        }
+        else if(host) {
             var s=new NetHostGameService(MegaCrit.Sts2.Core.Multiplayer.PeerVersionInfo.LocalDefault());Check(s.StartENetHost(port,2)==null,"ENet主机启动");service=s;
             timer.Timeout+=s.Update;root.AddChild(timer);
             await Wait(()=>s.ConnectedPeers.Count==1,"等待客户端连接");s.SetPeerReadyForBroadcasting(2);
@@ -243,6 +247,14 @@ public static class MultiplayerTests
             timer.Timeout+=s.Update;root.AddChild(timer);
         }
         await Barrier("connected");
+        if (OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--mp-lobby=")) is { } option)
+        {
+            await MixedLobbyTests.Run(service, host, option.Split('=')[1], Barrier, Wait, Check);
+            Publish(role+"-result.json", JsonSerializer.Serialize(new { checks, option }));
+            await Barrier("finished");
+            timer.Stop(); RunManager.Instance.CleanUp(); timer.QueueFree();
+            return checks;
+        }
         RunManager.Instance.SetUpTest(run,service);LocalContext.NetId=host?1ul:2ul;
         RunManager.Instance.GenerateRooms();
         if(OS.GetCmdlineUserArgs().Contains("--mp-dragon")){
