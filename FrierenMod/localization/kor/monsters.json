@@ -32,6 +32,7 @@
   "FRIERENMOD-AURA.moves.SUMMON.title": "병사 조종",
   "FRIERENMOD-AURA.moves.BARRAGE.title": "연격 마법",
   "FRIERENMOD-AURA.moves.MEDITATE.title": "명상",
+  "FRIERENMOD-AURA_SOLDIER.strikeDebuff": "[gold]{Power}[/gold]을(를) 1 부여합니다.",
   "FRIERENMOD-AURA_SOLDIER.moves.STRIKE.title": "참격",
   "FRIERENMOD-AURA_SOLDIER.moves.GUARD.title": "호위"
 }

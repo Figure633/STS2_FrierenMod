@@ -95,6 +95,11 @@ public partial class Runner : Node
             SaveManager.Instance.InitSettingsData();
             SaveManager.Instance.SettingsSave.Language = "eng";
             LocManager.Initialize();
+            if (OS.GetCmdlineUserArgs().Contains("--aura-boss-only"))
+            {
+                GD.Print("AURA_BOSS_OK: " + await AuraTests.Run());
+                await Finish(); return;
+            }
             if (OS.GetCmdlineUserArgs().Contains("--beta-compat-only"))
             {
                 GD.Print("BETA_COMPAT_OK: " + await BetaCompatibilityTests.Run());

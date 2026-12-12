@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Localization;
+using MegaCrit.Sts2.Core.MonsterMoves;
 using MegaCrit.Sts2.Core.MonsterMoves.Intents;
 using MegaCrit.Sts2.Core.MonsterMoves.MonsterMoveStateMachine;
 using MegaCrit.Sts2.Core.Nodes.Vfx;
@@ -25,7 +26,8 @@ public sealed class Aura : CustomMonsterModel
     private int _actions;
     private int _lastWeighedAction;
     private int _summonedCycle = -1;
-    private bool _openingGranted, _tauntUsed, _tauntPending, _meditateNext;
+    private bool _openingGranted, _tauntUsed, _tauntPending, _canMeditate;
+    internal bool WeakNext { get; set; }
     private string? _verdict;
     private Dictionary<string, MoveState> _moves = [];
     public int ScaleCount { get; private set; }
@@ -33,7 +35,7 @@ public sealed class Aura : CustomMonsterModel
     public int Mana => Creature.GetPower<AuraElegancePower>()?.StoredMana ?? 0;
     public int PlayerCount => Math.Max(1, CombatState.Players.Count);
     public bool Enhanced => AscensionHelper.GetValueIfAscension(AscensionLevel.DeadlyEnemies, 1, 0) == 1;
-    public int BarrageDamage => Enhanced ? 7 : 6;
+    public int BarrageDamage => Enhanced ? 8 : 7;
     public int GuillotineDamage => Enhanced ? 28 : 25;
     public int SubmissionEnergy => Enhanced ? 2 : 1;
     public override int MinInitialHp => 200;
@@ -67,32 +69,33 @@ public sealed class Aura : CustomMonsterModel
         _tauntUsed = true;
         if (NextMove.Id == "GUILLOTINE") return;
         _tauntPending = true;
-        RefreshOrdinaryIntent();
+        SetSpecialIntent("TAUNT");
     }
 
-    // 首次解除魔法即时嘲讽；已经准备的断头台照常攻击并消耗唯一嘲讽机会。
-    public void RefreshOrdinaryIntent()
+    // 解除魔法和天平只能插入指定行动，刷新意图时不重新抽取普通行动。
+    private void SetSpecialIntent(string id)
     {
         if (!Creature.IsAlive || IsPerformingMove || _moves.Count == 0) return;
-        SetMoveImmediate(_moves[ChooseMove()], forceTransition: true);
+        SetMoveImmediate(_moves[id], forceTransition: true);
         CoordinateSoldiers();
     }
 
+    private IEnumerable<AuraSoldier> LivingSoldiers => CombatState.Enemies
+        .Where(c => c.IsAlive).Select(c => c.Monster).OfType<AuraSoldier>();
+
     internal void CoordinateSoldiers()
     {
-        if (NextMove.Id != "MEDITATE") return;
-        foreach (var soldier in CombatState.Enemies.Where(c => c.IsAlive).Select(c => c.Monster).OfType<AuraSoldier>())
-            soldier.ForceAttack();
+        var soldiers = LivingSoldiers.ToArray();
+        foreach (var soldier in soldiers)
+            soldier.PlanMove(this, soldiers.Length == 2);
     }
 
-    private string ChooseMove()
+    private int MeditationChance => LivingSoldiers.Count() switch
     {
-        if (_tauntPending) return "TAUNT";
-        if (_verdict != null) return _verdict;
-        if (_summonedCycle != _actions / 3 && !CombatState.Enemies.Any(c => c.IsAlive && c.Monster is AuraSoldier)) return "SUMMON";
-        return _meditateNext && CombatState.Enemies.Count(c => c.IsAlive && c.Monster is AuraSoldier) == 2
-            ? "MEDITATE" : "BARRAGE";
-    }
+        0 => 0,
+        1 => 25,
+        _ => 80
+    };
 
     protected override MonsterMoveStateMachine GenerateMoveStateMachine()
     {
@@ -102,7 +105,6 @@ public sealed class Aura : CustomMonsterModel
         {
             var move = new MoveState(id, async _ => { await action(); _actions++; }, intents) { FollowUpState = next };
             _moves.Add(id, move);
-            next.AddState(move, () => ChooseMove() == id);
         }
         Add("GUILLOTINE", async () => { _verdict = null; await Attack(GuillotineDamage, 1); }, new SingleAttackIntent(() => GuillotineDamage));
         Add("STAGGER", async () => {
@@ -126,9 +128,9 @@ public sealed class Aura : CustomMonsterModel
             guard.GuardFirst = true;
             await CreatureCmd.Add(guard, CombatState, CombatSide.Enemy, "Soldier2");
         }, new SummonIntent());
-        Add("BARRAGE", async () => { _meditateNext = true; await Attack(BarrageDamage, 3); }, new MultiAttackIntent(BarrageDamage, 3));
+        Add("BARRAGE", async () => { _canMeditate = true; await Attack(BarrageDamage, 3); }, new MultiAttackIntent(BarrageDamage, 3));
         Add("MEDITATE", async () => {
-            _meditateNext = false;
+            _canMeditate = false;
             if (UpcomingTurn % 3 == 0 && _lastWeighedAction != UpcomingTurn) {
                 _lastWeighedAction = UpcomingTurn;
                 await Weigh();
@@ -136,7 +138,17 @@ public sealed class Aura : CustomMonsterModel
             await ChangeMana(20 * PlayerCount);
             await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), Creature, 2, Creature, null);
         }, new BuffIntent());
-        return new MonsterMoveStateMachine(_moves.Values.Cast<MonsterState>().Append(next), next);
+        // 只在符合条件的连击后进入原生随机分支，联机共用本局 MonsterAi 随机序列。
+        var roll = new RandomBranchState("MEDITATION_ROLL");
+        roll.AddBranch(_moves["MEDITATE"], MoveRepeatType.CanRepeatForever, () => MeditationChance);
+        roll.AddBranch(_moves["BARRAGE"], MoveRepeatType.CanRepeatForever, () => 100 - MeditationChance);
+        next.AddState(_moves["TAUNT"], () => _tauntPending);
+        next.AddState(_moves["GUILLOTINE"], () => _verdict == "GUILLOTINE");
+        next.AddState(_moves["STAGGER"], () => _verdict == "STAGGER");
+        next.AddState(_moves["SUMMON"], () => _summonedCycle != _actions / 3 && !LivingSoldiers.Any());
+        next.AddState(roll, () => _canMeditate && LivingSoldiers.Any());
+        next.AddState(_moves["BARRAGE"], () => true);
+        return new MonsterMoveStateMachine([.. _moves.Values, next, roll], next);
     }
 
     private Task Attack(int damage, int count) => DamageCmd.Attack(damage).WithHitCount(count).FromMonster(this)
@@ -153,7 +165,7 @@ public sealed class Aura : CustomMonsterModel
         if (side != CombatSide.Enemy || !Creature.IsAlive || _actions == 0 || _actions % 3 != 0 || _lastWeighedAction == _actions) return;
         _lastWeighedAction = _actions;
         await Weigh();
-        RefreshOrdinaryIntent();
+        if (_verdict != null) SetSpecialIntent(_verdict);
     }
 
     private async Task Weigh()

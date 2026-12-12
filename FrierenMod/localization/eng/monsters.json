@@ -32,6 +32,7 @@
   "FRIERENMOD-AURA.moves.SUMMON.title": "Command Soldier",
   "FRIERENMOD-AURA.moves.BARRAGE.title": "Magic Barrage",
   "FRIERENMOD-AURA.moves.MEDITATE.title": "Meditate",
+  "FRIERENMOD-AURA_SOLDIER.strikeDebuff": "Apply 1 [gold]{Power}[/gold].",
   "FRIERENMOD-AURA_SOLDIER.moves.STRIKE.title": "Slash",
   "FRIERENMOD-AURA_SOLDIER.moves.GUARD.title": "Guard"
 }

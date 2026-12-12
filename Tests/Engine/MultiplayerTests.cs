@@ -82,7 +82,7 @@ public static class MultiplayerTests
             await soldier.AfterAddedToRoom();
             Check(!soldierBody.GetPower<AuraSoulPower>()!.Description.GetFormattedText().Contains("{ManaLoss}"),"士兵扣魔力说明已解析");
             await soldier.AfterDeath(context,soldierBody,null,false,0);
-            Check(aura.Mana==85*size&&players.All(p=>ManaCmd.InPile(p,PileType.Discard).Count()==10),size+"人士兵死亡同步扣魔力并各获10魔力");
+            Check(aura.Mana==90*size&&players.All(p=>ManaCmd.InPile(p,PileType.Discard).Count()==10),size+"人士兵死亡同步扣魔力并各获10魔力");
             var potion=(await PotionCmd.TryToProcure<FrierenMod.Scripts.Potions.BottledMana>(players[0])).potion;
             int ownMana=ManaCmd.InPile(players[0],PileType.Hand).Count();
             Check(potion.IsValidTarget(recipient.Creature)&&potion.CanThrowAtAlly()==(size>1),size+"人瓶装魔力原生目标入口");
