@@ -1,6 +1,5 @@
 using BaseLib.Abstracts;
 using FrierenMod.Scripts.Monsters;
-using FrierenMod.Scripts.Presentation;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Acts;
@@ -33,7 +32,7 @@ public static class AuraFixedBoss
     private static void Postfix(RunManager __instance)
     {
         var run = __instance.DebugOnlyGetState();
-        if (PresentationSettings.AllowOtherActTwoBosses || !FrierenEncounterEligibility.IsFrierenRun(run)) return;
+        if (!FrierenEncounterEligibility.IsFrierenRun(run) || FrierenRunRules.AllowOtherBosses(run!)) return;
         foreach (var act in run!.Acts)
         {
             if (act is Hive) act.SetBossEncounter(ModelDb.Encounter<AuraEncounter>());

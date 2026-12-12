@@ -34,13 +34,19 @@ public static class SerieFirstVisit
 {
     public static readonly SavedSpireField<Player,int> Decision = new(()=>0,"FrierenSerieFirstVisit");
     private static INetGameService? _service;
-    public static bool HasVisited => (SaveManager.Instance.Progress.GetStatsForAncient(ModelDb.AncientEvent<Serie>().Id)
-        ?.GetVisitsAs(ModelDb.Character<Frieren>().Id) ?? 0) > 0;
+    private static bool HasVisited(IRunState run)
+    {
+        var stats = SaveManager.Instance.Progress.GetStatsForAncient(ModelDb.AncientEvent<Serie>().Id);
+        // 混合队房主可能一直使用其他角色。全芙莉莲队和单人仍保留原先的角色首遇。
+        return run.Players.All(p => p.Character is Frieren)
+            ? stats?.GetVisitsAs(ModelDb.Character<Frieren>().Id) > 0
+            : stats?.TotalVisits > 0;
+    }
     private static void Remember(IRunState run, bool first)
     { foreach(var player in run.Players) Decision.Set(player, first?2:1); }
     private static void Receive(SerieVisitDecision message, ulong sender)
     {
-        if(_service?.Type!=NetGameType.Client || RunManager.Instance.DebugOnlyGetState() is not {} run ||
+        if(_service is not NetClientGameService client || sender!=client.HostNetId || RunManager.Instance.DebugOnlyGetState() is not {} run ||
             message.Seed!=run.Rng.Seed.ToString() || !run.Players.Any(p=>p.NetId==sender)) return;
         Remember(run,message.FirstVisit);
     }
@@ -52,7 +58,7 @@ public static class SerieFirstVisit
             // 升级前已走过第三幕先古的旧存档，不在读档时改写其既有先古。
             if(Decision.Get(run.Players[0])==0) {
                 bool underway=run is RunState {CurrentActIndex:2} saved && saved.VisitedMapCoords.Count>0;
-                Remember(run,!HasVisited && !underway);
+                Remember(run,!HasVisited(run) && !underway);
             }
             if(manager.NetService.Type==NetGameType.Host)
                 manager.NetService.SendMessage(new SerieVisitDecision{Seed=run.Rng.Seed.ToString(),FirstVisit=Decision.Get(run.Players[0])==2});
